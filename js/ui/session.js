@@ -1,26 +1,24 @@
-/** Typing session UI — lesson / practice, zen, boss, combo, live sparkline */
+/** Typing session view — renders DOM and forwards input to the controller. */
 
-import {
-  state, saveLessonResult, appendSessionRecord, getLessons, recordKeyStats,
-} from "../state.js";
-import { t } from "../config.js";
+import { getLessons } from "../state.js";
 import { navigate } from "../router.js";
-import { TypingEngine } from "../typing-engine.js";
 import { formatDuration } from "../scoring.js";
+import { titleForLevel } from "../xp.js";
 import { renderKeyboard, updateNextKey, handHintHtml, renderHands, updateHands } from "./keyboard.js";
-import { buildPracticeText, resolveContentLang, resolveContentDir } from "./practice.js";
-import { normalizeTypingText } from "../normalize-text.js";
 import { burstConfetti } from "../confetti.js";
 import { ACHIEVEMENTS, achievementLabel, achievementDesc } from "../achievements.js";
-import { computeSessionXp, levelFromXp, titleForLevel } from "../xp.js";
+import { resolveSessionConfig } from "../features/session/session-config.js";
+import { SessionController } from "../features/session/session-controller.js";
+import { persistSessionResult } from "../features/session/session-persistence.js";
+import { renderNotFound } from "./states.js";
 
-let engine = null;
+let controller = null;
 let keyHandler = null;
 
 export function destroySession() {
-  if (engine) {
-    engine.destroy();
-    engine = null;
+  if (controller) {
+    controller.destroy();
+    controller = null;
   }
   if (keyHandler) {
     document.removeEventListener("keydown", keyHandler);
@@ -36,81 +34,18 @@ export function destroySession() {
 export function renderSession(root, routeName, params) {
   destroySession();
 
-  const lang = params[0] === "en" || params[0] === "fa" ? params[0] : state.lang;
-  const L = (k) => t(lang, k);
-
-  let text = "";
-  let title = "";
-  let desc = "";
-  let minWpm = 0;
-  let minAccuracy = 0;
-  let lessonIndex = -1;
-  let mode = "practice";
-  let timeLimitMs = 0;
-  let sessionMode = "normal";
-  let source = "sentences";
-
-  if (routeName === "lesson") {
-    mode = "lesson";
-    const idxRaw = (params[0] === "en" || params[0] === "fa") ? params[1] : params[0];
-    lessonIndex = Number(idxRaw || 0);
-    const lessons = getLessons(lang);
-    const lesson = lessons[lessonIndex];
-    if (!lesson) {
-      navigate("curriculum");
-      return;
-    }
-    title = lesson.title;
-    desc = lesson.desc || "";
-    minWpm = lesson.minWpm || 0;
-    minAccuracy = lesson.minAccuracy || 0;
-    text = normalizeTypingText(buildLessonText(lesson));
-    source = "lesson";
-  } else {
-    const [, level = "easy", src = "sentences", length = "medium", dur = "0", sm = "normal"] = params;
-    source = src;
-    sessionMode = sm === "zen" || sm === "boss" ? sm : "normal";
-    timeLimitMs = Number(dur) * 1000 || 0;
-    if (sessionMode === "boss" && !timeLimitMs) timeLimitMs = 60000;
-    title = sessionMode === "boss"
-      ? (lang === "fa" ? "چالش زمانی" : "Timed Challenge")
-      : sessionMode === "zen"
-        ? (lang === "fa" ? "تمرکز محض" : "Focus Session")
-        : L("freePractice");
-    desc = sessionMode === "boss"
-      ? (lang === "fa" ? "قبل از پایان زمان، متن را تمام کن!" : "Finish the text before time runs out!")
-      : sessionMode === "zen"
-        ? (lang === "fa" ? "فقط متن — بدون صفحه‌کلید و آمار" : "Text only — no keyboard, no stats")
-        : "";
-    text = normalizeTypingText(buildPracticeText({
-      practiceLang: lang,
-      level,
-      practiceSource: source,
-      practiceLength: length,
-      customText: state.settings.customText,
-    }));
+  const config = resolveSessionConfig(routeName, params);
+  if (!config) {
+    if (routeName === "lesson") renderNotFound(root, { kind: "lesson" });
+    else navigate("practice");
+    return;
   }
 
-  // Safety: never leave empty or zero-width-only text
-  if (!text || !Array.from(text).some((c) => c !== " " && c !== "\n")) {
-    text = lang === "fa" ? "تمرین تایپ" : "typing practice";
-  }
-
-  // Content-driven keyboard language & direction (code/custom may differ from practiceLang)
-  const kbLang = mode === "lesson" ? lang : resolveContentLang(source, lang, text);
-  const contentDir = mode === "lesson"
-    ? (lang === "fa" ? "rtl" : "ltr")
-    : resolveContentDir(source, lang, text);
-
-  const caseSensitive = mode === "lesson"
-    ? (getLessons(lang)[lessonIndex]?.caseSensitive ?? state.settings.caseSensitive)
-    : (source === "code" ? true : state.settings.caseSensitive);
-
-  const isZen = sessionMode === "zen";
-  const isBoss = sessionMode === "boss";
-  const showKb = !isZen && state.settings.showKeyboard !== false;
-  const showHands = !isZen && state.settings.showFingerHint !== false && state.settings.showHandsDiagram !== false;
-  const showLive = !isZen;
+  const {
+    lang, L, title, desc, lessonIndex, mode, timeLimitMs, sessionMode,
+    kbLang, contentDir, isZen, isBoss, showKb, showHands, showLive, showFingerIcon,
+  } = config;
+  const isLesson = mode === "lesson";
 
   root.innerHTML = `
     <div class="page page-session fade-in ${isZen ? "is-zen" : ""} ${isBoss ? "is-boss" : ""}"
@@ -129,7 +64,7 @@ export function renderSession(root, routeName, params) {
           <div class="live-stat"><span class="live-label">${L("accuracy")}</span><span class="live-value" data-m="acc">100%</span></div>
           <div class="live-stat"><span class="live-label">${L("time")}</span><span class="live-value" data-m="time">0:00</span></div>
           <div class="live-stat"><span class="live-label">${L("errors")}</span><span class="live-value" data-m="err">0</span></div>
-          <div class="live-stat combo-stat"><span class="live-label">Combo</span><span class="live-value" data-m="combo">0</span></div>
+          <div class="live-stat combo-stat"><span class="live-label">${L("combo")}</span><span class="live-value" data-m="combo">0</span></div>
         </div>` : ""}
       </header>
 
@@ -141,6 +76,9 @@ export function renderSession(root, routeName, params) {
         <div class="char-stream" id="char-stream" dir="${contentDir}"></div>
         <div class="typing-hint" id="typing-hint">${L("startTyping")}</div>
         <div class="combo-pop" id="combo-pop" hidden></div>
+        <input id="mobile-input" class="mobile-typing-input" type="text"
+               autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+               enterkeyhint="done" aria-hidden="true" tabindex="-1" />
       </div>
 
       ${showHands ? `<div class="hand-hint" id="hand-hint" aria-live="polite"></div>` : ""}
@@ -173,47 +111,84 @@ export function renderSession(root, routeName, params) {
   const sparkCanvas = root.querySelector("#spark-canvas");
   const bossFill = root.querySelector("#boss-fill");
   const bossTime = root.querySelector("#boss-time");
+  const mobileInput = root.querySelector("#mobile-input");
+  const isTouch = window.matchMedia?.("(pointer: coarse)")?.matches ?? false;
 
   if (showKb && kbEl) {
     renderKeyboard(kbEl, {
       lang: kbLang,
-      nextChar: text[0] || null,
-      showFingerIcon: state.settings.showFingerIcon !== false,
+      nextChar: config.text[0] || null,
+      showFingerIcon,
     });
   }
-  if (showHands && handsSlot) renderHands(handsSlot, { nextChar: text[0] || null, lang: kbLang });
-  if (text[0] && handEl) handEl.innerHTML = handHintHtml(text[0], kbLang);
+  if (showHands && handsSlot) renderHands(handsSlot, { nextChar: config.text[0] || null, lang: kbLang });
+  if (config.text[0] && handEl) handEl.innerHTML = handHintHtml(config.text[0], kbLang, L("space"));
 
-  // live sparkline samples
+  const spans = [];
+  let lastStatus = [];
+  let lastIndex = 0;
+  let lastLineTop = -1;
+  let lastNextChar = null;
+  let lastSparkAt = -1;
+  let lastComboPop = 0;
   const wpmSamples = [];
 
-  function paintStream(chars, status, index) {
+  function mountStream(chars, status, index) {
     const frag = document.createDocumentFragment();
     chars.forEach((ch, i) => {
       const span = document.createElement("span");
       span.className = "ch";
-      if (status[i] === "correct") span.classList.add("is-correct");
-      else if (status[i] === "incorrect") span.classList.add("is-wrong");
-      else if (i === index) span.classList.add("is-current");
       if (ch === "\n") {
         span.textContent = "↵";
         span.dataset.nl = "1";
         span.classList.add("is-nl");
       } else if (ch === " ") {
-        span.textContent = "␣";
+        span.textContent = " ";
         span.dataset.space = "1";
       } else {
         span.textContent = ch;
       }
+      if (status[i] === "correct") span.classList.add("is-correct");
+      else if (status[i] === "incorrect") span.classList.add("is-wrong");
+      if (i === index) span.classList.add("is-current");
       frag.appendChild(span);
+      spans.push(span);
     });
-    streamEl.innerHTML = "";
     streamEl.appendChild(frag);
-    const cur = streamEl.querySelector(".is-current");
-    if (cur) cur.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+    lastStatus = status.slice();
+    lastIndex = index;
+    lastLineTop = spans[index]?.offsetTop ?? -1;
   }
 
-  function paintLive(result, combo = 0) {
+  /** Incremental repaint: only changed classes, no innerHTML rebuild. */
+  function updateStream(status, index) {
+    if (spans.length !== status.length) return;
+    for (let i = 0; i < status.length; i++) {
+      if (status[i] === lastStatus[i]) continue;
+      const span = spans[i];
+      span.classList.toggle("is-correct", status[i] === "correct");
+      span.classList.toggle("is-wrong", status[i] === "incorrect");
+      lastStatus[i] = status[i];
+    }
+    if (index !== lastIndex) {
+      spans[lastIndex]?.classList.remove("is-current");
+      spans[index]?.classList.add("is-current");
+      lastIndex = index;
+    }
+    const cur = spans[index];
+    if (!cur) return;
+    // Only scroll when the caret moves to a different visual line.
+    if (cur.offsetTop !== lastLineTop) {
+      lastLineTop = cur.offsetTop;
+      const rect = cur.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      if (rect.top < 90 || rect.bottom > vh - 90) {
+        cur.scrollIntoView({ block: "center", behavior: "auto" });
+      }
+    }
+  }
+
+  function paintLive(result) {
     if (!liveEl) return;
     const set = (k, v) => {
       const el = liveEl.querySelector(`[data-m="${k}"]`);
@@ -223,11 +198,9 @@ export function renderSession(root, routeName, params) {
     set("acc", `${result.accuracy}%`);
     set("time", formatDuration(result.durationMs));
     set("err", result.totalErrors);
+    set("combo", result.combo || 0);
     const comboEl = liveEl.querySelector('[data-m="combo"]');
-    if (comboEl) {
-      comboEl.textContent = combo;
-      comboEl.parentElement.classList.toggle("is-hot", combo >= 10);
-    }
+    comboEl?.parentElement.classList.toggle("is-hot", (result.combo || 0) >= 10);
   }
 
   function paintSpark(wpm) {
@@ -249,8 +222,10 @@ export function renderSession(root, routeName, params) {
     ctx.strokeStyle = accent;
     ctx.lineWidth = 1.5;
     ctx.beginPath();
+    const rtl = contentDir === "rtl";
     wpmSamples.forEach((v, i) => {
-      const x = (w * i) / Math.max(wpmSamples.length - 1, 1);
+      const ratio = i / Math.max(wpmSamples.length - 1, 1);
+      const x = rtl ? w - w * ratio : w * ratio;
       const y = h - (v / max) * (h - 6) - 3;
       if (i === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
@@ -263,9 +238,7 @@ export function renderSession(root, routeName, params) {
     const pct = Math.max(0, Math.min(100, (remainingMs / Math.max(totalMs, 1)) * 100));
     bossFill.style.width = `${pct}%`;
     bossFill.classList.toggle("is-low", pct < 25);
-    if (bossTime) {
-      bossTime.textContent = formatDuration(remainingMs);
-    }
+    if (bossTime) bossTime.textContent = formatDuration(remainingMs);
   }
 
   function flashReject() {
@@ -274,9 +247,6 @@ export function renderSession(root, routeName, params) {
     areaEl.classList.add("is-reject");
   }
 
-  let combo = 0;
-  let maxCombo = 0;
-
   function showComboPop(n) {
     if (!comboPop || n < 5) return;
     comboPop.hidden = false;
@@ -284,203 +254,184 @@ export function renderSession(root, routeName, params) {
     comboPop.classList.remove("is-show");
     void comboPop.offsetWidth;
     comboPop.classList.add("is-show");
-    setTimeout(() => { comboPop.hidden = true; }, 600);
+    window.setTimeout(() => { comboPop.hidden = true; }, 600);
   }
 
-  engine = new TypingEngine({
-    text,
-    lang: kbLang,
-    caseSensitive,
-    soundEnabled: state.settings.soundEnabled,
-    strictMode: state.settings.strictMode !== false,
-    minWpm,
-    minAccuracy,
-    timeLimitMs,
-    onUpdate(u) {
-      paintStream(u.chars, u.status, u.index);
-      paintLive(u.result, combo);
-      barEl.style.width = `${Math.round(u.progress * 100)}%`;
-      if (showKb && kbEl) {
-        updateNextKey(kbEl, {
-          lang: kbLang,
-          nextChar: u.nextChar,
-          showFingerIcon: state.settings.showFingerIcon !== false,
-        });
-      }
-      if (showHands && handsSlot) updateHands(handsSlot, { nextChar: u.nextChar, lang: kbLang });
-      if (u.nextChar && handEl) handEl.innerHTML = handHintHtml(u.nextChar, kbLang);
-      if (u.index > 0) hintEl.hidden = true;
-      if (u.rejected) flashReject();
+  function syncGuides(nextChar) {
+    if (nextChar === lastNextChar) return;
+    lastNextChar = nextChar;
+    if (showKb && kbEl) {
+      updateNextKey(kbEl, { lang: kbLang, nextChar, showFingerIcon });
+    }
+    if (showHands && handsSlot) updateHands(handsSlot, { nextChar, lang: kbLang });
+    if (nextChar && handEl) handEl.innerHTML = handHintHtml(nextChar, kbLang, L("space"));
+  }
+
+  function onUpdate(u) {
+    updateStream(u.status, u.index);
+    paintLive(u.result);
+    if (barEl) barEl.style.width = `${Math.round(u.progress * 100)}%`;
+    syncGuides(u.nextChar);
+    if (u.index > 0 && hintEl) hintEl.hidden = true;
+    if (u.rejected) flashReject();
+    if (showLive && u.result.durationMs - lastSparkAt >= 1000) {
+      lastSparkAt = u.result.durationMs;
       paintSpark(u.result.wpm);
-      if (isBoss) paintBoss(u.remainingMs, timeLimitMs);
-    },
+    }
+    if (isBoss) paintBoss(u.remainingMs, timeLimitMs);
+    const combo = u.result.combo || 0;
+    if (combo < 10) lastComboPop = 0;
+    if (combo >= 10 && combo % 10 === 0 && combo !== lastComboPop) {
+      lastComboPop = combo;
+      showComboPop(combo);
+    }
+  }
+
+  controller = new SessionController(config, {
+    onUpdate,
     onComplete(result) {
-      result._maxCombo = maxCombo;
       showResult(result);
     },
   });
 
-  paintStream(engine.chars, engine.status, 0);
-  paintLive(engine._buildResult(false), 0);
+  mountStream(controller.chars, controller.status, 0);
+  paintLive(controller.getResult());
   if (isBoss) paintBoss(timeLimitMs, timeLimitMs);
 
   keyHandler = (e) => {
-    // shortcuts after finish
-    if (resultEl.hidden === false) {
+    // Result shortcuts stay active after the session ends.
+    if (!resultEl.hidden) {
       if (e.key === "r" || e.key === "R") {
         e.preventDefault();
         renderSession(root, routeName, params);
-      }
-      if (e.key === "Escape") {
+      } else if (e.key === "Escape") {
         e.preventDefault();
-        navigate(mode === "lesson" ? "curriculum" : "practice");
+        navigate(isLesson ? "curriculum" : "practice");
       }
       return;
     }
     if (e.key === "Escape") {
       e.preventDefault();
       destroySession();
-      navigate(mode === "lesson" ? "curriculum" : "practice");
+      navigate(isLesson ? "curriculum" : "practice");
       return;
     }
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.key === "Tab") return;
+    if (e.metaKey || e.ctrlKey || e.altKey || e.key === "Tab") return;
 
-    // Space: accept by key or by physical code (layout-safe)
-    const isSpace = e.key === " " || e.code === "Space";
-    if (isSpace) {
-      e.preventDefault();
-      if (!engine) return;
-      const res = engine.handleKey(" ");
-      if (res.handled && !res.backspace && !res.aborted) {
-        if (res.ok) {
-          combo += 1;
-          if (combo > maxCombo) maxCombo = combo;
-        } else {
-          combo = 0;
-        }
-        if (engine) paintLive(engine._buildResult(false), combo);
+    if (e.target === mobileInput) {
+      if (e.key === "Backspace") {
+        e.preventDefault();
+        controller?.handleKey("Backspace");
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        controller?.handleKey("Enter");
       }
+      // Single characters are handled by the input event (IME-safe).
       return;
     }
 
-    if (e.key === "Enter") {
-      e.preventDefault();
-      if (!engine) return;
-      const res = engine.handleKey("Enter");
-      if (res.handled && !res.backspace && !res.aborted) {
-        if (res.ok) {
-          combo += 1;
-          if (combo > maxCombo) maxCombo = combo;
-        } else {
-          combo = 0;
-        }
-        if (engine) paintLive(engine._buildResult(false), combo);
-      }
-      return;
-    }
-
-    if (e.key === "Backspace" || e.key.length === 1) {
-      e.preventDefault();
-      if (!engine) return;
-      const res = engine.handleKey(e.key);
-      if (res.handled && !res.backspace && !res.aborted) {
-        if (res.ok) {
-          combo += 1;
-          if (combo > maxCombo) maxCombo = combo;
-          if (combo % 10 === 0) showComboPop(combo);
-        } else {
-          combo = 0;
-        }
-        if (engine) paintLive(engine._buildResult(false), combo);
-      }
-    }
+    const key = e.key === "Enter"
+      ? "Enter"
+      : e.key === "Backspace"
+        ? "Backspace"
+        : e.key === " " || e.code === "Space"
+          ? " "
+          : e.key;
+    if (key !== "Enter" && key !== "Backspace" && key.length !== 1) return;
+    e.preventDefault();
+    controller?.handleKey(key);
   };
   document.addEventListener("keydown", keyHandler);
-  areaEl.addEventListener("click", () => areaEl.focus());
-  areaEl.focus();
+
+  function focusInput() {
+    if (isTouch && mobileInput) {
+      mobileInput.focus({ preventScroll: true });
+    } else {
+      areaEl.focus({ preventScroll: true });
+    }
+  }
+
+  areaEl.addEventListener("click", focusInput);
+  areaEl.addEventListener("pointerdown", (e) => {
+    if (!isTouch) return;
+    // Let touch users open the OS keyboard without scrolling the page.
+    e.preventDefault();
+    focusInput();
+  });
+
+  let composing = false;
+  function flushMobileInput() {
+    if (!mobileInput) return;
+    const value = mobileInput.value;
+    if (!value) return;
+    mobileInput.value = "";
+    for (const ch of Array.from(value)) {
+      if (ch === "\n") controller?.handleKey("Enter");
+      else controller?.handleKey(ch);
+    }
+  }
+  mobileInput?.addEventListener("compositionstart", () => { composing = true; });
+  mobileInput?.addEventListener("compositionend", () => { composing = false; flushMobileInput(); });
+  mobileInput?.addEventListener("input", () => { if (!composing) flushMobileInput(); });
+
+  if (isTouch && hintEl) hintEl.textContent = L("tapToType");
+  focusInput();
 
   root.querySelector("[data-exit]")?.addEventListener("click", () => {
     destroySession();
-    navigate(mode === "lesson" ? "curriculum" : "practice");
+    navigate(isLesson ? "curriculum" : "practice");
   });
 
   function showResult(result) {
-    destroySession();
+    if (!resultEl.hidden) return;
     resultEl.hidden = false;
-    const passed = result.passed;
-    const isLesson = mode === "lesson";
-    const mx = result._maxCombo || maxCombo || 0;
 
-    if (isLesson && passed) {
-      saveLessonResult(lang, lessonIndex, result);
-    }
-    if (result.keyStats) recordKeyStats(result.keyStats);
-
-    const prevBest = state.history
-      .filter((h) => h.lang === lang)
-      .reduce((m, h) => Math.max(m, h.wpm || 0), 0);
-    const isPb = result.wpm > prevBest && result.wpm > 0;
-
-    const newAchievements = appendSessionRecord({
-      ts: Date.now(),
+    const persisted = persistSessionResult({
       lang,
-      mode: mode === "lesson" ? "lesson" : sessionMode,
-      lessonId: isLesson ? getLessons(lang)[lessonIndex]?.id : null,
-      wpm: result.wpm,
-      cpm: result.cpm,
-      accuracy: result.accuracy,
-      score: result.score,
-      stars: result.stars,
-      durationMs: result.durationMs,
-      totalErrors: result.totalErrors,
-      correctedErrors: result.correctedErrors,
-      passed: result.passed,
-      maxCombo: mx,
-    }) || [];
+      mode: isLesson ? "lesson" : sessionMode,
+      lessonIndex,
+      result,
+    });
 
-    const xpGain = computeSessionXp(result, mx);
-    // persist xp
-    const prevXp = Number(localStorage.getItem("ttt.xp.v1") || 0);
-    const newXp = prevXp + xpGain;
-    localStorage.setItem("ttt.xp.v1", String(newXp));
-    const lvl = levelFromXp(newXp);
+    // Session is over: stop the engine/timer, keep the key handler for R/Esc.
+    controller?.destroy();
+    controller = null;
 
-    if (passed) {
+    if (result.passed) {
       const canvas = root.querySelector("#confetti-canvas");
       burstConfetti(canvas, { count: result.stars >= 3 ? 120 : 70 });
     }
 
-    const L2 = (k) => t(lang, k);
+    const mx = result.maxCombo || 0;
     const errKeys = (result.errorChars || []).slice(0, 6);
-    const achHtml = (newAchievements || []).map((id) => {
+    const achHtml = (persisted.newAchievements || []).map((id) => {
       const a = ACHIEVEMENTS.find((x) => x.id === id);
       if (!a) return "";
       return `<div class="ach-toast"><span class="ach-icon">${a.icon}</span><div><strong>${achievementLabel(a, lang)}</strong><span>${achievementDesc(a, lang)}</span></div></div>`;
     }).join("");
 
     resultEl.innerHTML = `
-      <div class="result-inner ${passed ? "is-pass" : "is-fail"}">
-        <div class="result-badge">${passed ? L2("pass") : L2("fail")}</div>
-        <h2 class="result-title">${L2("sessionDone")}</h2>
-        ${isPb ? `<div class="pb-banner">🏆 ${lang === "fa" ? "رکورد جدید سرعت!" : "New speed record!"}</div>` : ""}
+      <div class="result-inner ${result.passed ? "is-pass" : "is-fail"}">
+        <div class="result-badge">${result.passed ? L("pass") : L("fail")}</div>
+        <h2 class="result-title">${L("sessionDone")}</h2>
+        ${persisted.isPb ? `<div class="pb-banner">🏆 ${lang === "fa" ? "رکورد جدید سرعت!" : "New speed record!"}</div>` : ""}
         ${result.stars ? `<div class="result-stars">${"★".repeat(result.stars)}${"☆".repeat(3 - result.stars)}</div>` : ""}
 
         <div class="xp-line">
-          <span class="xp-badge">+${xpGain} XP</span>
-          <span class="xp-level">Lv ${lvl.level} · ${titleForLevel(lvl.level, lang)}</span>
-          <div class="xp-bar"><i style="width:${Math.round(lvl.progress * 100)}%"></i></div>
+          <span class="xp-badge">+${persisted.xpGain} XP</span>
+          <span class="xp-level">Lv ${persisted.level.level} · ${titleForLevel(persisted.level.level, lang)}</span>
+          <div class="xp-bar"><i style="width:${Math.round(persisted.level.progress * 100)}%"></i></div>
         </div>
 
         <div class="result-grid">
-          <div class="result-cell is-hero"><span>${L2("wpm")}</span><strong>${result.wpm}</strong></div>
-          <div class="result-cell"><span>${L2("accuracy")}</span><strong>${result.accuracy}%</strong></div>
-          <div class="result-cell"><span>Combo</span><strong>×${mx}</strong></div>
-          <div class="result-cell"><span>${L2("cpm")}</span><strong>${result.cpm}</strong></div>
-          <div class="result-cell"><span>${L2("time")}</span><strong>${formatDuration(result.durationMs)}</strong></div>
-          <div class="result-cell"><span>${L2("corrected")}</span><strong>${result.correctedErrors}</strong></div>
-          <div class="result-cell"><span>${L2("remaining")}</span><strong>${result.incorrectChars}</strong></div>
-          <div class="result-cell"><span>${L2("score")}</span><strong>${result.score}</strong></div>
+          <div class="result-cell is-hero"><span>${L("wpm")}</span><strong>${result.wpm}</strong></div>
+          <div class="result-cell"><span>${L("accuracy")}</span><strong>${result.accuracy}%</strong></div>
+          <div class="result-cell"><span>${L("combo")}</span><strong>×${mx}</strong></div>
+          <div class="result-cell"><span>${L("cpm")}</span><strong>${result.cpm}</strong></div>
+          <div class="result-cell"><span>${L("time")}</span><strong>${formatDuration(result.durationMs)}</strong></div>
+          <div class="result-cell"><span>${L("corrected")}</span><strong>${result.correctedErrors}</strong></div>
+          <div class="result-cell"><span>${L("remaining")}</span><strong>${result.incorrectChars}</strong></div>
+          <div class="result-cell"><span>${L("score")}</span><strong>${result.score}</strong></div>
         </div>
 
         ${errKeys.length ? `
@@ -491,9 +442,9 @@ export function renderSession(root, routeName, params) {
         ${achHtml ? `<div class="ach-list">${achHtml}</div>` : ""}
 
         <div class="result-actions">
-          <button type="button" class="btn btn-primary" data-again>${L2("practiceAgain")} <kbd>R</kbd></button>
-          ${isLesson && passed ? `<button type="button" class="btn btn-accent" data-next>${L2("goToNext")}</button>` : ""}
-          <button type="button" class="btn btn-ghost" data-exit2>${isLesson ? L2("curriculum") : L2("practice")}</button>
+          <button type="button" class="btn btn-primary" data-again>${L("practiceAgain")} <kbd>R</kbd></button>
+          ${isLesson && result.passed ? `<button type="button" class="btn btn-accent" data-next>${L("goToNext")}</button>` : ""}
+          <button type="button" class="btn btn-ghost" data-exit2>${isLesson ? L("curriculum") : L("practice")}</button>
         </div>
       </div>
     `;
@@ -513,36 +464,4 @@ export function renderSession(root, routeName, params) {
 
     resultEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
-}
-
-function buildLessonText(lesson) {
-  if (lesson.type === "intro") {
-    const chars = lesson.chars || "";
-    return (chars + " " + chars + " " + chars).trim();
-  }
-  if (lesson.type === "chars") {
-    const chars = Array.from(lesson.chars || "");
-    if (!chars.length) return "asdf";
-    const groups = [];
-    for (let g = 0; g < 8; g++) {
-      const shuffled = [...chars].sort(() => Math.random() - 0.5);
-      groups.push(shuffled.join(""));
-    }
-    return groups.join(" ");
-  }
-  if (lesson.type === "words") {
-    const words = lesson.words || [];
-    if (!words.length) return "hello world";
-    const out = [];
-    for (let i = 0; i < 12; i++) {
-      out.push(words[Math.floor(Math.random() * words.length)]);
-    }
-    return out.join(" ");
-  }
-  if (lesson.type === "sentences") {
-    const list = lesson.sentences || [];
-    if (!list.length) return "Practice makes perfect.";
-    return list[Math.floor(Math.random() * list.length)];
-  }
-  return lesson.chars || "asdf";
 }
