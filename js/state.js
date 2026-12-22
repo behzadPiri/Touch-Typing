@@ -4,7 +4,9 @@ import {
   loadSettings, saveSettings, loadProgress, saveProgress,
   loadHistory, saveHistory, loadUi, saveUi,
   loadKeyStats, saveKeyStats, loadAchievements, saveAchievements,
+  loadXp, saveXp,
 } from "./storage.js";
+import { FONT_SIZE_PX } from "./config.js";
 import { setVolume, unlockAudio, setSoundFlags } from "./audio.js";
 import { mergeKeyStats, computeStreak } from "./streak.js";
 import { evaluateAchievements } from "./achievements.js";
@@ -20,8 +22,7 @@ export const state = {
   ui: loadUi(),
   keyStats: loadKeyStats(),
   achievements: loadAchievements(),
-  xp: Number(localStorage.getItem("ttt.xp.v1") || 0),
-  session: null,
+  xp: loadXp(),
 };
 
 state.lang = state.ui.lang || "fa";
@@ -52,7 +53,7 @@ export function applyDocumentLang() {
 }
 
 export function applyTheme() {
-  document.body.dataset.theme = state.settings.theme || "dark";
+  document.documentElement.dataset.theme = state.settings.theme || "dark";
 }
 
 export function applyFonts() {
@@ -64,10 +65,18 @@ export function applyFonts() {
   document.documentElement.style.setProperty("--font-ui", fa?.stack || "");
 }
 
+/** Scale rem-based tokens by changing the root font size (not body). */
+export function applyFontSize() {
+  const size = state.settings.fontSize || "medium";
+  document.documentElement.style.fontSize = `${FONT_SIZE_PX[size] || FONT_SIZE_PX.medium}px`;
+  document.body.dataset.fontSize = size;
+}
+
 export function applySettings() {
   applyTheme();
   applyDocumentLang();
   applyFonts();
+  applyFontSize();
   setVolume(state.settings.soundEnabled === false ? 0 : (state.settings.soundVolume || 0.55));
   setSoundFlags({
     key: state.settings.keySound !== false,
@@ -167,29 +176,29 @@ export function checkNewAchievements() {
   return newly;
 }
 
-export function startSession(payload) {
-  state.session = payload;
-  notify("session");
-}
-
-export function endSession() {
-  state.session = null;
-  notify("session");
-}
-
 export function isLessonUnlocked(lang, index) {
   const track = getProgress(lang);
   if (index === 0) return true;
   return index <= track.unlocked;
 }
 
+/** Index of the first lesson that is not passed, or -1 when the track is complete. */
 export function firstUnfinishedIndex(lang) {
   const track = getProgress(lang);
   const lessons = getLessons(lang);
   for (let i = 0; i < lessons.length; i++) {
     if (!track.scores[lessons[i].id]?.passed) return i;
   }
-  return lessons.length - 1;
+  return -1;
+}
+
+/** Add XP in memory + storage so home/stats update without a reload. */
+export function addXp(amount) {
+  const gain = Math.max(0, Math.round(amount || 0));
+  state.xp = Math.max(0, (state.xp || 0) + gain);
+  saveXp(state.xp);
+  notify("xp");
+  return state.xp;
 }
 
 export function unlockAudioOnGesture() {

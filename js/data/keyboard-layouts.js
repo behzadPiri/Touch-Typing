@@ -112,7 +112,7 @@ export const CODE_FINGER = {
 /** Physical rows for on-screen keyboard (always LTR physical) */
 export const PHYSICAL_ROWS = [
   [
-    { code: "Backquote", labels: { en: ["`", "~"], fa: ["÷", "ُ"] } },
+    { code: "Backquote", labels: { en: ["`", "~"], fa: ["\u200d", "÷"] } },
     { code: "Digit1", labels: { en: ["1", "!"], fa: ["۱", "!"] } },
     { code: "Digit2", labels: { en: ["2", "@"], fa: ["۲", "٬"] } },
     { code: "Digit3", labels: { en: ["3", "#"], fa: ["۳", "٫"] } },
@@ -123,47 +123,47 @@ export const PHYSICAL_ROWS = [
     { code: "Digit8", labels: { en: ["8", "*"], fa: ["۸", "*"] } },
     { code: "Digit9", labels: { en: ["9", "("], fa: ["۹", ")"] } },
     { code: "Digit0", labels: { en: ["0", ")"], fa: ["۰", "("] } },
-    { code: "Minus", labels: { en: ["-", "_"], fa: ["-", "_"] } },
+    { code: "Minus", labels: { en: ["-", "_"], fa: ["-", "ـ"] } },
     { code: "Equal", labels: { en: ["=", "+"], fa: ["=", "+"] } },
   ],
   [
     { code: "KeyQ", labels: { en: ["q", "Q"], fa: ["ض", "ْ"] } },
     { code: "KeyW", labels: { en: ["w", "W"], fa: ["ص", "ٌ"] } },
     { code: "KeyE", labels: { en: ["e", "E"], fa: ["ث", "ٍ"] } },
-    { code: "KeyR", labels: { en: ["r", "R"], fa: ["ق", "َ"] } },
+    { code: "KeyR", labels: { en: ["r", "R"], fa: ["ق", "ً"] } },
     { code: "KeyT", labels: { en: ["t", "T"], fa: ["ف", "ُ"] } },
     { code: "KeyY", labels: { en: ["y", "Y"], fa: ["غ", "ِ"] } },
-    { code: "KeyU", labels: { en: ["u", "U"], fa: ["ع", "ّ"] } },
-    { code: "KeyI", labels: { en: ["i", "I"], fa: ["ه", "ْ"] } },
-    { code: "KeyO", labels: { en: ["o", "O"], fa: ["خ", "ٔ"] } },
-    { code: "KeyP", labels: { en: ["p", "P"], fa: ["ح", "ٰ"] } },
-    { code: "BracketLeft", labels: { en: ["[", "{"], fa: ["ج", ""] } },
-    { code: "BracketRight", labels: { en: ["]", "}"], fa: ["چ", ""] } },
+    { code: "KeyU", labels: { en: ["u", "U"], fa: ["ع", "َ"] } },
+    { code: "KeyI", labels: { en: ["i", "I"], fa: ["ه", "ّ"] } },
+    { code: "KeyO", labels: { en: ["o", "O"], fa: ["خ", "]"] } },
+    { code: "KeyP", labels: { en: ["p", "P"], fa: ["ح", "["] } },
+    { code: "BracketLeft", labels: { en: ["[", "{"], fa: ["ج", "}"] } },
+    { code: "BracketRight", labels: { en: ["]", "}"], fa: ["چ", "{"] } },
     { code: "Backslash", labels: { en: ["\\", "|"], fa: ["\\", "|"] }, wide: true },
   ],
   [
-    { code: "KeyA", labels: { en: ["a", "A"], fa: ["ش", "ً"] } },
-    { code: "KeyS", labels: { en: ["s", "S"], fa: ["س", "ء"] } },
+    { code: "KeyA", labels: { en: ["a", "A"], fa: ["ش", "ؤ"] } },
+    { code: "KeyS", labels: { en: ["s", "S"], fa: ["س", "ئ"] } },
     { code: "KeyD", labels: { en: ["d", "D"], fa: ["ی", "ي"] } },
-    { code: "KeyF", labels: { en: ["f", "F"], fa: ["ب", ""] } },
-    { code: "KeyG", labels: { en: ["g", "G"], fa: ["ل", ""] } },
+    { code: "KeyF", labels: { en: ["f", "F"], fa: ["ب", "إ"] } },
+    { code: "KeyG", labels: { en: ["g", "G"], fa: ["ل", "أ"] } },
     { code: "KeyH", labels: { en: ["h", "H"], fa: ["ا", "آ"] } },
-    { code: "KeyJ", labels: { en: ["j", "J"], fa: ["ت", ""] } },
-    { code: "KeyK", labels: { en: ["k", "K"], fa: ["ن", ""] } },
-    { code: "KeyL", labels: { en: ["l", "L"], fa: ["م", ""] } },
-    { code: "Semicolon", labels: { en: [";", ":"], fa: ["ک", ""] } },
-    { code: "Quote", labels: { en: ["'", '"'], fa: ["گ", ""] } },
+    { code: "KeyJ", labels: { en: ["j", "J"], fa: ["ت", "ة"] } },
+    { code: "KeyK", labels: { en: ["k", "K"], fa: ["ن", "»"] } },
+    { code: "KeyL", labels: { en: ["l", "L"], fa: ["م", "«"] } },
+    { code: "Semicolon", labels: { en: [";", ":"], fa: ["ک", ":"] } },
+    { code: "Quote", labels: { en: ["'", '"'], fa: ["گ", "؛"] } },
   ],
   [
-    { code: "KeyZ", labels: { en: ["z", "Z"], fa: ["ظ", ""] } },
-    { code: "KeyX", labels: { en: ["x", "X"], fa: ["ط", ""] } },
+    { code: "KeyZ", labels: { en: ["z", "Z"], fa: ["ظ", "ك"] } },
+    { code: "KeyX", labels: { en: ["x", "X"], fa: ["ط", "ٓ"] } },
     { code: "KeyC", labels: { en: ["c", "C"], fa: ["ز", "ژ"] } },
-    { code: "KeyV", labels: { en: ["v", "V"], fa: ["ر", ""] } },
-    { code: "KeyB", labels: { en: ["b", "B"], fa: ["ذ", ""] } },
-    { code: "KeyN", labels: { en: ["n", "N"], fa: ["د", ""] } },
-    { code: "KeyM", labels: { en: ["m", "M"], fa: ["پ", ""] } },
-    { code: "Comma", labels: { en: [",", "<"], fa: ["و", ""] } },
-    { code: "Period", labels: { en: [".", ">"], fa: [".", ""] } },
+    { code: "KeyV", labels: { en: ["v", "V"], fa: ["ر", "ٰ"] } },
+    { code: "KeyB", labels: { en: ["b", "B"], fa: ["ذ", "\u200c"] } },
+    { code: "KeyN", labels: { en: ["n", "N"], fa: ["د", "ٔ"] } },
+    { code: "KeyM", labels: { en: ["m", "M"], fa: ["پ", "ء"] } },
+    { code: "Comma", labels: { en: [",", "<"], fa: ["و", ">"] } },
+    { code: "Period", labels: { en: [".", ">"], fa: [".", "<"] } },
     { code: "Slash", labels: { en: ["/", "?"], fa: ["/", "؟"] } },
   ],
   [
@@ -192,7 +192,7 @@ const CHAR_TO_CODE_EN = {
   "]": "BracketRight", "}": "BracketRight",
   "\\": "Backslash", "|": "Backslash",
   a: "KeyA", s: "KeyS", d: "KeyD", f: "KeyF", g: "KeyG",
-  h: "KeyH", j: "KeyJ", k: "KeyK", l: "KeyL", ";": "Semicolon",
+  h: "KeyH", j: "KeyJ", k: "KeyK", l: "KeyL", ";": "Semicolon", ":": "Semicolon",
   "'": "Quote", '"': "Quote",
   z: "KeyZ", x: "KeyX", c: "KeyC", v: "KeyV", b: "KeyB",
   n: "KeyN", m: "KeyM", ",": "Comma", "<": "Comma",
@@ -201,7 +201,7 @@ const CHAR_TO_CODE_EN = {
 };
 
 const CHAR_TO_CODE_FA = {
-  "÷": "Backquote", "ُ": "Backquote",
+  "÷": "Backquote",
   "1": "Digit1", "۱": "Digit1", "!": "Digit1",
   "2": "Digit2", "۲": "Digit2", "٬": "Digit2",
   "3": "Digit3", "۳": "Digit3", "٫": "Digit3",
@@ -212,19 +212,42 @@ const CHAR_TO_CODE_FA = {
   "8": "Digit8", "۸": "Digit8", "*": "Digit8",
   "9": "Digit9", "۹": "Digit9", ")": "Digit9",
   "0": "Digit0", "۰": "Digit0", "(": "Digit0",
-  "-": "Minus", "_": "Minus",
+  "-": "Minus", "_": "Minus", "ـ": "Minus",
   "=": "Equal", "+": "Equal",
-  ض: "KeyQ", ص: "KeyW", ث: "KeyE", ق: "KeyR", ف: "KeyT",
-  غ: "KeyY", ع: "KeyU", ه: "KeyI", خ: "KeyO", ح: "KeyP",
-  ج: "BracketLeft", چ: "BracketRight",
+  ض: "KeyQ", "ْ": "KeyQ",
+  ص: "KeyW", "ٌ": "KeyW",
+  ث: "KeyE", "ٍ": "KeyE",
+  ق: "KeyR", "ً": "KeyR",
+  ف: "KeyT", "ُ": "KeyT",
+  غ: "KeyY", "ِ": "KeyY",
+  ع: "KeyU", "َ": "KeyU",
+  ه: "KeyI", "ّ": "KeyI",
+  خ: "KeyO", "]": "KeyO",
+  ح: "KeyP", "[": "KeyP",
+  ج: "BracketLeft", "}": "BracketLeft",
+  چ: "BracketRight", "{": "BracketRight",
   "\\": "Backslash", "|": "Backslash",
-  ش: "KeyA", س: "KeyS", ی: "KeyD", ي: "KeyD",
-  ب: "KeyF", ل: "KeyG", ا: "KeyH", آ: "KeyH",
-  ت: "KeyJ", ن: "KeyK", م: "KeyL",
-  ک: "Semicolon", گ: "Quote",
-  ظ: "KeyZ", ط: "KeyX", ز: "KeyC", ژ: "KeyC",
-  ر: "KeyV", ذ: "KeyB", د: "KeyN", پ: "KeyM",
-  و: "Comma", ".": "Period", "/": "Slash", "؟": "Slash",
+  ش: "KeyA", "ؤ": "KeyA",
+  س: "KeyS", "ئ": "KeyS",
+  ی: "KeyD", ي: "KeyD",
+  ب: "KeyF", "إ": "KeyF",
+  ل: "KeyG", "أ": "KeyG",
+  ا: "KeyH", آ: "KeyH",
+  ت: "KeyJ", "ة": "KeyJ",
+  ن: "KeyK", "»": "KeyK",
+  م: "KeyL", "«": "KeyL",
+  ک: "Semicolon", ":": "Semicolon",
+  گ: "Quote", "؛": "Quote",
+  ظ: "KeyZ", "ك": "KeyZ",
+  ط: "KeyX", "ٓ": "KeyX",
+  ز: "KeyC", "ژ": "KeyC",
+  ر: "KeyV", "ٰ": "KeyV",
+  ذ: "KeyB",
+  د: "KeyN", "ٔ": "KeyN",
+  پ: "KeyM", "ء": "KeyM",
+  و: "Comma", ">": "Comma",
+  ".": "Period", "<": "Period",
+  "/": "Slash", "؟": "Slash",
   " ": "Space",
 };
 
@@ -246,20 +269,34 @@ export function fingerForChar(char, lang) {
   return CODE_FINGER[code] || null;
 }
 
+export function fingersForChar(char, lang) {
+  const finger = fingerForChar(char, lang);
+  if (!finger) return [];
+  const fingers = [finger];
+  if (needsShift(char, lang)) {
+    fingers.push(finger.startsWith("l-") ? FINGER.R_PINKY : FINGER.L_PINKY);
+  }
+  return fingers;
+}
+
 export function fingerForCode(code) {
   return CODE_FINGER[code] || null;
 }
 
+const SHIFTED_CHARS = { fa: new Set(), en: new Set() };
+for (const row of PHYSICAL_ROWS) {
+  for (const key of row) {
+    for (const lang of ["fa", "en"]) {
+      const shifted = key.labels[lang]?.[1];
+      const primary = key.labels[lang]?.[0];
+      if (shifted && shifted !== primary) SHIFTED_CHARS[lang].add(shifted);
+    }
+  }
+}
+
 export function needsShift(char, lang) {
   if (!char || char.length === 0) return false;
-  if (lang === "en") {
-    if (/[A-Z]/.test(char)) return true;
-    if (/[!@#$%^&*()_+{}|:"<>?~]/.test(char)) return true;
-    return false;
-  }
-  // Persian: shifted symbols (rough)
-  const shiftedFa = "ٌٍَُِّْٰءئؤ،؛؟ـ«»ۀٔژٓ";
-  return shiftedFa.includes(char);
+  return SHIFTED_CHARS[lang]?.has(char) ?? false;
 }
 
 export const HOME_ROW = {

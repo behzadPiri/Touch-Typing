@@ -110,6 +110,7 @@ export function resetAllProgress() {
     localStorage.removeItem(STORAGE_KEYS.history);
     localStorage.removeItem(STORAGE_KEYS.keyStats);
     localStorage.removeItem(STORAGE_KEYS.achievements);
+    localStorage.removeItem(STORAGE_KEYS.xp);
   } catch {
     /* ignore */
   }
@@ -157,23 +158,57 @@ export function saveAchievements(ids) {
 
 /** Full data export for backup */
 export function exportAllData() {
-  const out = { version: 1, exportedAt: new Date().toISOString() };
+  const out = { version: 2, exportedAt: new Date().toISOString(), data: {} };
   for (const [k, key] of Object.entries(STORAGE_KEYS)) {
     try {
       const raw = localStorage.getItem(key);
-      out[k] = raw ? JSON.parse(raw) : null;
+      out.data[k] = raw ? JSON.parse(raw) : null;
     } catch {
-      out[k] = null;
+      out.data[k] = null;
     }
   }
+  // Legacy top-level keys keep old backups / external tools working.
+  Object.assign(out, out.data);
   return out;
+}
+
+/** Read one logical key from new, legacy-short, or legacy-full payloads. */
+function readPayloadValue(payload, logicalKey) {
+  if (payload.data && typeof payload.data === "object" && logicalKey in payload.data) {
+    return payload.data[logicalKey];
+  }
+  if (logicalKey in payload) return payload[logicalKey];
+  const full = STORAGE_KEYS[logicalKey];
+  if (full in payload) return payload[full];
+  return undefined;
 }
 
 export function importAllData(payload) {
   if (!payload || typeof payload !== "object") throw new Error("invalid");
-  for (const key of Object.values(STORAGE_KEYS)) {
-    if (key in payload && payload[key] != null) {
-      localStorage.setItem(key, JSON.stringify(payload[key]));
-    }
+  let written = 0;
+  for (const [logicalKey, storageKey] of Object.entries(STORAGE_KEYS)) {
+    const value = readPayloadValue(payload, logicalKey);
+    if (value == null) continue;
+    localStorage.setItem(storageKey, JSON.stringify(value));
+    written += 1;
+  }
+  if (!written) throw new Error("empty");
+  return written;
+}
+
+export function loadXp() {
+  try {
+    const value = safeParse(localStorage.getItem(STORAGE_KEYS.xp), 0);
+    return Number.isFinite(Number(value)) ? Math.max(0, Number(value)) : 0;
+  } catch {
+    return 0;
+  }
+}
+
+export function saveXp(value) {
+  try {
+    localStorage.setItem(STORAGE_KEYS.xp, String(Math.max(0, Math.round(value || 0))));
+  } catch {
+    /* ignore */
   }
 }

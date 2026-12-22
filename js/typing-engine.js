@@ -42,7 +42,10 @@ export class TypingEngine {
     this.endedAt = null;
     this.finished = false;
     this.destroyed = false;
-    this._raf = null;
+    this.combo = 0;
+    this.maxCombo = 0;
+    this._timer = null;
+    this._lastEmitSec = null;
   }
 
   get progressRatio() {
@@ -67,12 +70,17 @@ export class TypingEngine {
 
   start() {
     this.startedAt = performance.now();
-    this._tick();
+    this._skipInvisible();
+    // Untimed sessions need no timer at all — key presses drive updates.
+    if (this.timeLimitMs > 0) {
+      this._lastEmitSec = Math.ceil(this.remainingMs / 1000);
+      this._timer = setInterval(() => this._tick(), 250);
+    }
     this._emit();
   }
 
   abort() {
-    this._stopRaf();
+    this._stopTimer();
     if (!this.finished) {
       this.finished = true;
       this.endedAt = performance.now();
@@ -82,7 +90,7 @@ export class TypingEngine {
 
   destroy() {
     this.destroyed = true;
-    this._stopRaf();
+    this._stopTimer();
   }
 
   _bumpKey(ch, ok) {
@@ -90,6 +98,19 @@ export class TypingEngine {
     const k = this.keyStats[ch] || (this.keyStats[ch] = { hits: 0, misses: 0 });
     if (ok) k.hits += 1;
     else k.misses += 1;
+  }
+
+  /** Advance over zero-width target characters (ZWNJ etc.) without user input. */
+  _skipInvisible() {
+    while (this.index < this.chars.length) {
+      const peek = this._norm(this.chars[this.index]);
+      if (peek === "" && this.chars[this.index] !== " ") {
+        this.status[this.index] = "correct";
+        this.index += 1;
+        continue;
+      }
+      break;
+    }
   }
 
   _norm(ch) {
@@ -128,7 +149,17 @@ export class TypingEngine {
 
     if (key === "Backspace") {
       if (this.index <= 0) return { handled: true, noop: true };
-      this.index -= 1;
+      // Step back over auto-skipped invisible characters as well.
+      let target = this.index - 1;
+      while (target > 0) {
+        const ch = this.chars[target];
+        if (this._norm(ch) !== "" || ch === " ") break;
+        target -= 1;
+      }
+      for (let i = target + 1; i < this.index; i += 1) {
+        this.status[i] = "pending";
+      }
+      this.index = target;
       if (this.status[this.index] === "correct") {
         this.correctChars = Math.max(0, this.correctChars - 1);
         this.correctedErrors += 1;
@@ -137,6 +168,7 @@ export class TypingEngine {
       }
       this.totalTyped = Math.max(0, this.totalTyped - 1);
       this.status[this.index] = "pending";
+      this.combo = 0;
       this._emit();
       return { handled: true, backspace: true };
     }
@@ -154,16 +186,7 @@ export class TypingEngine {
     if (this.startedAt == null) this.start();
     if (this.index >= this.chars.length) return { handled: true, done: true };
 
-    // Skip any leftover invisible chars in the target
-    while (this.index < this.chars.length) {
-      const peek = this._norm(this.chars[this.index]);
-      if (peek === "" && this.chars[this.index] !== " ") {
-        this.status[this.index] = "correct";
-        this.index += 1;
-        continue;
-      }
-      break;
-    }
+    this._skipInvisible();
     if (this.index >= this.chars.length) {
       this._finish();
       return { handled: true, ok: true, completed: true };
@@ -177,6 +200,7 @@ export class TypingEngine {
     if (this.strictMode && !ok) {
       this.rejectedKeys += 1;
       this.incorrectChars += 1;
+      this.combo = 0;
       this._bumpKey(expected, false);
       if (this.soundEnabled) playKeyWrong();
       this._emit({ rejected: true, expected: this.chars[this.index] });
@@ -187,16 +211,20 @@ export class TypingEngine {
     if (ok) {
       this.status[this.index] = "correct";
       this.correctChars += 1;
+      this.combo += 1;
+      if (this.combo > this.maxCombo) this.maxCombo = this.combo;
       this._bumpKey(expected, true);
       if (this.soundEnabled) playKeyCorrect();
     } else {
       this.status[this.index] = "incorrect";
       this.incorrectChars += 1;
+      this.combo = 0;
       this._bumpKey(expected, false);
       if (this.soundEnabled) playKeyWrong();
     }
 
     this.index += 1;
+    this._skipInvisible();
 
     if (this.index >= this.chars.length) {
       this._finish();
@@ -209,18 +237,23 @@ export class TypingEngine {
 
   _tick() {
     if (this.finished || this.destroyed) return;
-    if (this.timeLimitMs > 0 && this.startedAt && performance.now() - this.startedAt >= this.timeLimitMs) {
+    const remaining = this.remainingMs;
+    if (this.timeLimitMs > 0 && remaining <= 0) {
       this._finish(true);
       return;
     }
-    this._emit();
-    this._raf = requestAnimationFrame(() => this._tick());
+    // Repaint once per whole second instead of every animation frame.
+    const sec = Math.ceil(remaining / 1000);
+    if (sec !== this._lastEmitSec) {
+      this._lastEmitSec = sec;
+      this._emit();
+    }
   }
 
-  _stopRaf() {
-    if (this._raf != null) {
-      cancelAnimationFrame(this._raf);
-      this._raf = null;
+  _stopTimer() {
+    if (this._timer != null) {
+      clearInterval(this._timer);
+      this._timer = null;
     }
   }
 
@@ -279,11 +312,18 @@ export class TypingEngine {
       rejectedKeys: this.rejectedKeys,
       keyStats: this.keyStats,
       errorChars,
+      maxCombo: this.maxCombo,
+      combo: this.combo,
     };
   }
 
+  /** Public snapshot used by the session controller/view. */
+  getResult(timedOut = false) {
+    return this._buildResult(timedOut);
+  }
+
   _finish(timedOut = false) {
-    this._stopRaf();
+    this._stopTimer();
     this.finished = true;
     this.endedAt = performance.now();
     const result = this._buildResult(timedOut);
@@ -304,6 +344,8 @@ export class TypingEngine {
       result,
       finished: this.finished,
       nextChar: this.nextChar,
+      combo: this.combo,
+      maxCombo: this.maxCombo,
       ...(extra || {}),
     });
   }

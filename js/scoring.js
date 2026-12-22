@@ -43,13 +43,18 @@ export function computeMetrics({
 }
 
 export function starsFor({ wpm, accuracy, minWpm, minAccuracy }) {
-  const meetsSpeed = wpm >= minWpm;
-  const meetsAcc = accuracy >= minAccuracy;
-  if (!meetsSpeed || !meetsAcc) return 0;
-  // Extra stars for exceeding thresholds
+  // Practice sessions pass 0/0; give them sensible performance thresholds
+  // instead of trivially awarding three stars.
+  const practice = !minWpm && !minAccuracy;
+  const targetWpm = practice ? 20 : minWpm;
+  const targetAcc = practice ? 90 : minAccuracy;
+  if (wpm < targetWpm || accuracy < targetAcc) return 0;
+
+  // Cap bonus thresholds at 99 so a near-perfect run can earn 3 stars
+  // without requiring exactly 100% on high-accuracy lessons.
   let stars = 1;
-  if (accuracy >= Math.min(100, minAccuracy + 3) && wpm >= minWpm * 1.1) stars = 2;
-  if (accuracy >= Math.min(100, minAccuracy + 5) && wpm >= minWpm * 1.25) stars = 3;
+  if (accuracy >= Math.min(99, targetAcc + 3) && wpm >= targetWpm * 1.1) stars = 2;
+  if (accuracy >= Math.min(99, targetAcc + 6) && wpm >= targetWpm * 1.25) stars = 3;
   return stars;
 }
 
