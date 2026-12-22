@@ -2,6 +2,7 @@
 
 import { state, updateSettings } from "../state.js";
 import { t } from "../config.js";
+import { backArrow } from "../shared/direction.js";
 import { navigate } from "../router.js";
 import { FA_SENTENCES, pickRandomFa } from "../../data/sentences/fa.js";
 import { EN_SENTENCES, pickRandom } from "../../data/sentences/en.js";
@@ -64,7 +65,7 @@ export function renderPractice(root) {
           <p class="page-sub">${lang === "fa" ? "نوع تمرین را انتخاب کن؛ گزینه‌های غیرمرتبط خودکار مخفی می‌شوند" : "Pick a mode — unrelated options hide automatically"}</p>
         </div>
         <div class="header-actions">
-          <button type="button" class="btn btn-ghost" data-go="home">← ${L("back")}</button>
+          <button type="button" class="btn btn-ghost" data-go="home">${backArrow(lang)} ${L("back")}</button>
         </div>
       </header>
 

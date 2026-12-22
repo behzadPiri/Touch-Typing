@@ -2,6 +2,7 @@
 
 import { state, updateSettings } from "../state.js";
 import { t, THEMES, FONTS_FA, FONTS_EN } from "../config.js";
+import { backArrow } from "../shared/direction.js";
 import { navigate } from "../router.js";
 import { resetAllProgress, resetEverything, exportAllData, importAllData } from "../storage.js";
 import { setVolume, playKeyCorrect, playKeyWrong } from "../audio.js";
@@ -28,7 +29,7 @@ export function renderSettings(root) {
           <p class="page-sub">${lang === "fa" ? "شخصی‌سازی کامل تجربه تمرین" : "Fully personalize your practice"}</p>
         </div>
         <div class="header-actions">
-          <button type="button" class="btn btn-ghost" data-go="home">← ${L("back")}</button>
+          <button type="button" class="btn btn-ghost" data-go="home">${backArrow(lang)} ${L("back")}</button>
         </div>
       </header>
 

@@ -2,6 +2,7 @@
 
 import { state, getLessons, getProgress, isLessonUnlocked } from "../state.js";
 import { t } from "../config.js";
+import { backArrow, forwardArrow } from "../shared/direction.js";
 import { navigate } from "../router.js";
 
 export function renderCurriculum(root) {
@@ -18,7 +19,7 @@ export function renderCurriculum(root) {
           <p class="page-sub">${lang === "fa" ? "گام‌به‌گام از ردیف خانه تا تسلط کامل" : "From home row to full mastery"}</p>
         </div>
         <div class="header-actions">
-          <button type="button" class="btn btn-ghost" data-go="home">← ${L("back")}</button>
+          <button type="button" class="btn btn-ghost" data-go="home">${backArrow(lang)} ${L("back")}</button>
         </div>
       </header>
 
@@ -48,7 +49,7 @@ export function renderCurriculum(root) {
                   ${lesson.minAccuracy ? `<span class="badge">${L("minAcc")} ${lesson.minAccuracy}%</span>` : ""}
                 </div>
               </div>
-              <div class="stage-go" aria-hidden="true">${unlocked ? "→" : "🔒"}</div>
+              <div class="stage-go" aria-hidden="true">${unlocked ? forwardArrow(lang) : "🔒"}</div>
             </button>
           `;
         }).join("")}

@@ -436,6 +436,11 @@
   font-family: var(--font-fa);
 }
 
+/* Persian joined letters must not gain tracking/padding gaps. */
+.char-stream[dir="rtl"] {
+  letter-spacing: 0;
+}
+
 body[data-lang="en"] .char-stream,
 .page-session[data-lang="en"] .char-stream {
   font-family: var(--font-en);
@@ -446,6 +451,14 @@ body[data-lang="en"] .char-stream,
   padding: 0.05em 0.04em;
   transition: color var(--dur-fast), background var(--dur-fast);
   color: var(--char-pending);
+}
+
+.char-stream[dir="rtl"] .ch {
+  padding-inline: 0.01em;
+}
+
+.ch[data-space] {
+  white-space: pre;
 }
 
 .ch.is-correct {
@@ -502,6 +515,7 @@ body[data-lang="en"] .char-stream,
   align-items: flex-end;
   gap: var(--sp-6);
   padding: var(--sp-2) 0;
+  direction: ltr;
 }
 
 .hand-col {
@@ -527,10 +541,16 @@ body[data-lang="en"] .char-stream,
 }
 
 .hand-svg .hfinger.is-active {
+  transform: translateY(-6px);
   filter: drop-shadow(0 0 6px currentColor);
 }
 
 .hand-svg .hpulse {
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.hand-svg .hpulse.is-active {
   animation: finger-pulse 1.2s ease-in-out infinite;
   opacity: 0.55;
 }
@@ -991,10 +1011,22 @@ body[data-lang="en"] .char-stream,
   text-align: end;
 }
 
-/* Font size scale */
-body[data-fontsize="small"] { font-size: 14px; }
-body[data-fontsize="medium"] { font-size: 16px; }
-body[data-fontsize="large"] { font-size: 18px; }
+/* Font size scale is applied on <html> via JS (rem tokens scale from it). */
+
+/* Hidden input for mobile/OS keyboards */
+.mobile-typing-input {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+  font-size: 16px; /* prevents iOS focus zoom */
+  z-index: -1;
+}
 
 /* ===== Responsive ===== */
 @media (max-width: 720px) {
@@ -1273,9 +1305,14 @@ body[data-fontsize="large"] { font-size: 18px; }
   justify-content: center;
 }
 .boss-bar > i {
-  position: absolute; inset: 0 auto 0 0;
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
   background: linear-gradient(90deg, var(--err), var(--warn));
   transition: width 100ms linear;
+}
+[dir="rtl"] .boss-bar > i {
+  background: linear-gradient(270deg, var(--err), var(--warn));
 }
 .boss-bar > i.is-low { background: var(--err); }
 .boss-bar > span {

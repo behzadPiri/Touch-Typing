@@ -367,7 +367,7 @@
 .toast-root {
   position: fixed;
   bottom: var(--sp-6);
-  inset-inline-start: 50%;
+  left: 50%;
   transform: translateX(-50%);
   z-index: 100;
   display: flex;
@@ -375,10 +375,6 @@
   gap: var(--sp-2);
   pointer-events: none;
   width: min(420px, calc(100% - 2rem));
-}
-
-[dir="ltr"] .toast-root {
-  transform: translateX(-50%);
 }
 
 .toast {
@@ -457,11 +453,6 @@
   gap: var(--sp-3);
   justify-content: flex-end;
   flex-wrap: wrap;
-}
-
-@keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
 }
 
 @keyframes modal-in {

@@ -2,6 +2,7 @@
 
 import { state, setLang, firstUnfinishedIndex, getProgress, getLessons } from "../state.js";
 import { t } from "../config.js";
+import { forwardArrow } from "../shared/direction.js";
 import { summarizeHistory, formatDuration } from "../scoring.js";
 import { navigate } from "../router.js";
 import { computeStreak, weakKeys, sessionsToday } from "../streak.js";
@@ -40,6 +41,9 @@ export function renderHome(root) {
   const enDone = enLessons.length > 0 && enLessons.every((l) => enProg.scores[l.id]?.passed);
   const faIdx = firstUnfinishedIndex("fa");
   const enIdx = firstUnfinishedIndex("en");
+  // -1 means the track is complete → offer a review run from the first lesson.
+  const faStart = faIdx < 0 ? 0 : faIdx;
+  const enStart = enIdx < 0 ? 0 : enIdx;
   const summary = summarizeHistory(state.history);
   const { streak, todayDone, activeDays } = computeStreak(state.history);
   const todayCount = sessionsToday(state.history);
@@ -94,10 +98,10 @@ export function renderHome(root) {
         </div>
         <div class="continue-actions">
           <button type="button" class="btn btn-primary" data-go-fa>
-            ${faProg.unlocked > 0 || faPassed > 0 ? L("continue") : L("start")} · فارسی
+            ${faDone ? L("review") : (faProg.unlocked > 0 || faPassed > 0 ? L("continue") : L("start"))} · فارسی
           </button>
           <button type="button" class="btn btn-secondary" data-go-en>
-            ${enProg.unlocked > 0 || enPassed > 0 ? L("continue") : L("start")} · English
+            ${enDone ? L("review") : (enProg.unlocked > 0 || enPassed > 0 ? L("continue") : L("start"))} · English
           </button>
           <button type="button" class="btn btn-ghost" data-go-practice>${L("practice")}</button>
         </div>
@@ -119,7 +123,7 @@ export function renderHome(root) {
               <span>${faPassed}/${faLessons.length}</span>
             </div>
             <div class="progress-bar"><i style="width:${Math.round((faPassed / Math.max(faLessons.length, 1)) * 100)}%"></i></div>
-            <span class="track-cta">${faDone ? L("done") : (faPassed > 0 ? L("continue") : L("start"))} →</span>
+            <span class="track-cta">${faDone ? L("done") : (faPassed > 0 ? L("continue") : L("start"))} ${forwardArrow(lang)}</span>
           </button>
           <button type="button" class="track-card" data-track="en">
             <div class="track-flag">English</div>
@@ -129,7 +133,7 @@ export function renderHome(root) {
               <span>${enPassed}/${enLessons.length}</span>
             </div>
             <div class="progress-bar"><i style="width:${Math.round((enPassed / Math.max(enLessons.length, 1)) * 100)}%"></i></div>
-            <span class="track-cta">${enDone ? L("done") : (enPassed > 0 ? L("continue") : L("start"))} →</span>
+            <span class="track-cta">${enDone ? L("done") : (enPassed > 0 ? L("continue") : L("start"))} ${forwardArrow(lang)}</span>
           </button>
         </div>
       </section>
@@ -205,13 +209,11 @@ export function renderHome(root) {
   });
   root.querySelector("[data-go-fa]")?.addEventListener("click", () => {
     setLang("fa");
-    const i = firstUnfinishedIndex("fa");
-    navigate("lesson", ["fa", String(i)]);
+    navigate("lesson", ["fa", String(faStart)]);
   });
   root.querySelector("[data-go-en]")?.addEventListener("click", () => {
     setLang("en");
-    const i = firstUnfinishedIndex("en");
-    navigate("lesson", ["en", String(i)]);
+    navigate("lesson", ["en", String(enStart)]);
   });
   root.querySelector('[data-action="practice"]')?.addEventListener("click", () => navigate("practice"));
   root.querySelector("[data-go-practice]")?.addEventListener("click", () => navigate("practice"));

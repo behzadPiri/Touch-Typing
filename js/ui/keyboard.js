@@ -8,65 +8,68 @@ import {
   FINGER,
   charToCode,
   fingerForChar,
+  fingersForChar,
   needsShift,
 } from "../data/keyboard-layouts.js";
 
 /** Finger ids in visual order left→right for each hand */
-const LEFT_FINGERS = [FINGER.L_PINKY, FINGER.L_RING, FINGER.L_MIDDLE, FINGER.L_INDEX, FINGER.L_THUMB];
-const RIGHT_FINGERS = [FINGER.R_THUMB, FINGER.R_INDEX, FINGER.R_MIDDLE, FINGER.R_RING, FINGER.R_PINKY];
+export const HAND_FINGERS = {
+  left: [FINGER.L_PINKY, FINGER.L_RING, FINGER.L_MIDDLE, FINGER.L_INDEX, FINGER.L_THUMB],
+  right: [FINGER.R_THUMB, FINGER.R_INDEX, FINGER.R_MIDDLE, FINGER.R_RING, FINGER.R_PINKY],
+};
 
-function fingerTipPositions(hand) {
-  // x offsets for 4 fingers + thumb, relative to palm center
-  if (hand === "left") {
-    return [
-      { x: 18, h: 52 },  // pinky
-      { x: 38, h: 68 },  // ring
-      { x: 58, h: 74 },  // middle
-      { x: 78, h: 68 },  // index
-      { x: 100, h: 36, thumb: true }, // thumb
-    ];
-  }
-  return [
-    { x: 100, h: 36, thumb: true },
-    { x: 78, h: 68 },
-    { x: 58, h: 74 },
-    { x: 38, h: 68 },
-    { x: 18, h: 52 },
-  ];
+/** Left-hand finger tips, left→right (thumb is the innermost finger). */
+const LEFT_TIPS = [
+  { x: 18, h: 52 },               // pinky
+  { x: 38, h: 68 },               // ring
+  { x: 58, h: 74 },               // middle
+  { x: 78, h: 68 },               // index
+  { x: 100, h: 36, thumb: true }, // thumb
+];
+
+/**
+ * The right hand is the mirror of the left hand around the 130-unit viewBox:
+ * its thumb sits on the inside (left of its SVG) and its pinky on the outside.
+ */
+const RIGHT_TIPS = LEFT_TIPS.slice().reverse().map((tip) => ({ ...tip, x: 110 - tip.x }));
+
+/** Pure geometry for one hand, used by the SVG renderer and tests. */
+export function handFingerRects(hand) {
+  const fingers = HAND_FINGERS[hand];
+  const tips = hand === "right" ? RIGHT_TIPS : LEFT_TIPS;
+  const baseX = 10;
+  const palmY = 100;
+  return fingers.map((finger, index) => {
+    const tip = tips[index];
+    const width = tip.thumb ? 22 : 16;
+    return {
+      finger,
+      x: baseX + tip.x - width / 2,
+      y: palmY - tip.h,
+      width,
+      height: tip.h,
+    };
+  });
 }
 
-function handSvg(hand, activeFinger) {
-  const fingers = hand === "left" ? LEFT_FINGERS : RIGHT_FINGERS;
-  const tips = fingerTipPositions(hand);
+function handSvg(hand) {
   const palmY = 100;
-  const baseX = hand === "left" ? 10 : 10;
+  const rects = handFingerRects(hand);
 
   let fingerEls = "";
-  fingers.forEach((fid, i) => {
-    const tip = tips[i];
+  rects.forEach(({ finger: fid, x, y, width: w, height: h }) => {
     const color = FINGER_COLOR[fid];
-    const isActive = activeFinger === fid;
-    const w = tip.thumb ? 22 : 16;
-    const h = tip.h;
-    const x = baseX + tip.x - w / 2;
-    const y = palmY - h;
-    const lift = isActive ? -6 : 0;
-    const opacity = activeFinger && !isActive ? 0.35 : 1;
     fingerEls += `
       <rect
-        class="hfinger ${isActive ? "is-active" : ""}"
+        class="hfinger"
         data-finger="${fid}"
-        x="${x}" y="${y + lift}" width="${w}" height="${h}"
+        x="${x}" y="${y}" width="${w}" height="${h}"
         rx="${w / 2}"
         fill="${color}"
-        opacity="${opacity}"
+        opacity="1"
       />
+      <circle class="hpulse" data-finger="${fid}" cx="${x + w / 2}" cy="${y + 8}" r="6" fill="${color}" opacity="0" />
     `;
-    if (isActive) {
-      fingerEls += `
-        <circle class="hpulse" cx="${x + w / 2}" cy="${y + lift + 8}" r="6" fill="${color}" />
-      `;
-    }
   });
 
   const label = hand === "left" ? "L" : "R";
@@ -74,7 +77,7 @@ function handSvg(hand, activeFinger) {
     <svg class="hand-svg" viewBox="0 0 130 130" aria-hidden="true">
       <!-- palm -->
       <rect x="${hand === "left" ? 12 : 18}" y="${palmY - 4}" width="100" height="42" rx="16"
-        fill="var(--surface-3)" stroke="var(--border)" stroke-width="1.5" opacity="${activeFinger ? 1 : 0.55}" />
+        fill="var(--surface-3)" stroke="var(--border)" stroke-width="1.5" opacity="0.55" />
       <!-- wrist -->
       <rect x="${hand === "left" ? 30 : 36}" y="${palmY + 34}" width="64" height="18" rx="8"
         fill="var(--surface-2)" stroke="var(--border)" stroke-width="1" opacity="0.5" />
@@ -86,22 +89,37 @@ function handSvg(hand, activeFinger) {
 
 export function renderHands(container, { nextChar = null, lang = "fa" } = {}) {
   if (!container) return;
-  const finger = nextChar ? fingerForChar(nextChar, lang) : null;
-  const isLeft = finger && finger.startsWith("l-");
-  const isRight = finger && finger.startsWith("r-");
-  const leftActive = isLeft ? finger : null;
-  const rightActive = isRight ? finger : null;
-
   container.innerHTML = `
-    <div class="hands-diagram" aria-hidden="true">
-      <div class="hand-col ${isLeft ? "is-active-hand" : ""}">${handSvg("left", leftActive)}</div>
-      <div class="hand-col ${isRight ? "is-active-hand" : ""}">${handSvg("right", rightActive)}</div>
+    <div class="hands-diagram" dir="ltr" aria-hidden="true">
+      <div class="hand-col" data-hand="left">${handSvg("left")}</div>
+      <div class="hand-col" data-hand="right">${handSvg("right")}</div>
     </div>
   `;
+  updateHands(container, { nextChar, lang });
 }
 
+/** Toggle classes/attributes instead of rebuilding the SVG on every key. */
 export function updateHands(container, { nextChar, lang }) {
-  renderHands(container, { nextChar, lang });
+  const diagram = container?.querySelector(".hands-diagram");
+  if (!diagram) {
+    renderHands(container, { nextChar, lang });
+    return;
+  }
+  const activeFingers = new Set(nextChar ? fingersForChar(nextChar, lang) : []);
+
+  diagram.querySelectorAll(".hand-col").forEach((col) => {
+    const handPrefix = col.dataset.hand === "left" ? "l-" : "r-";
+    const handActive = [...activeFingers].some((finger) => finger.startsWith(handPrefix));
+    col.classList.toggle("is-active-hand", handActive);
+    col.querySelectorAll(".hfinger").forEach((el) => {
+      const isActive = activeFingers.has(el.dataset.finger);
+      el.classList.toggle("is-active", isActive);
+      el.setAttribute("opacity", handActive && !isActive ? "0.35" : "1");
+    });
+    col.querySelectorAll(".hpulse").forEach((el) => {
+      el.classList.toggle("is-active", activeFingers.has(el.dataset.finger));
+    });
+  });
 }
 
 /** Tiny finger-shape SVG used on the next key */
@@ -230,11 +248,12 @@ export function pressKey(container, code, pressed) {
   el.classList.toggle("is-pressed", !!pressed);
 }
 
-export function handHintHtml(nextChar, lang) {
+export function handHintHtml(nextChar, lang, spaceLabel = null) {
   if (!nextChar) return "";
+  const spaceText = spaceLabel || (lang === "fa" ? "فاصله" : "Space");
   const finger = fingerForChar(nextChar, lang);
   if (!finger) {
-    return `<span class="muted">${nextChar === " " ? "Space" : nextChar}</span>`;
+    return `<span class="muted">${nextChar === " " ? spaceText : nextChar}</span>`;
   }
   const color = FINGER_COLOR[finger];
   const label = FINGER_LABELS[lang]?.[finger] || finger;
@@ -245,7 +264,7 @@ export function handHintHtml(nextChar, lang) {
     <span class="hand-side">${sideLabel}</span>
     <span class="hand-finger" style="background:${color}">${label}</span>
     ${shift ? `<span class="badge badge-accent">Shift</span>` : ""}
-    <span class="badge badge-accent">${nextChar === " " ? "␣" : nextChar}</span>
+    <span class="badge badge-accent">${nextChar === " " ? spaceText : nextChar}</span>
   `;
 }
 

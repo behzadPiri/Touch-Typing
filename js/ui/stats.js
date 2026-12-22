@@ -2,6 +2,7 @@
 
 import { state } from "../state.js";
 import { t } from "../config.js";
+import { backArrow } from "../shared/direction.js";
 import { summarizeHistory, formatDuration } from "../scoring.js";
 import { navigate } from "../router.js";
 import { computeStreak, weakKeys } from "../streak.js";
@@ -52,7 +53,7 @@ export function renderStats(root) {
           <p class="page-sub">${lang === "fa" ? "نمای کلی پیشرفت شما" : "Your overall progress"}</p>
         </div>
         <div class="header-actions">
-          <button type="button" class="btn btn-ghost" data-go="home">← ${L("back")}</button>
+          <button type="button" class="btn btn-ghost" data-go="home">${backArrow(lang)} ${L("back")}</button>
         </div>
       </header>
 
@@ -197,6 +198,7 @@ function drawChart(canvas, values, label) {
   canvas.height = cssH * dpr;
   ctx.scale(dpr, dpr);
 
+  const rtl = state.lang === "fa";
   const styles = getComputedStyle(document.body);
   const accent = styles.getPropertyValue("--accent").trim() || "#2dd4bf";
   const inkMuted = styles.getPropertyValue("--ink-muted").trim() || "#8fa0b8";
@@ -213,11 +215,17 @@ function drawChart(canvas, values, label) {
     return;
   }
 
-  const pad = { t: 16, r: 16, b: 28, l: 40 };
+  // Extra padding on the axis-label side (right in RTL, left in LTR).
+  const pad = rtl ? { t: 16, r: 44, b: 28, l: 16 } : { t: 16, r: 16, b: 28, l: 40 };
   const w = cssW - pad.l - pad.r;
   const h = cssH - pad.t - pad.b;
   const max = Math.max(...data, 10);
   const min = 0;
+  const pointX = (i) => {
+    if (data.length === 1) return pad.l + w / 2;
+    const ratio = i / (data.length - 1);
+    return pad.l + (rtl ? w - w * ratio : w * ratio);
+  };
 
   ctx.strokeStyle = border;
   ctx.lineWidth = 1;
@@ -229,8 +237,9 @@ function drawChart(canvas, values, label) {
     ctx.stroke();
     ctx.fillStyle = inkMuted;
     ctx.font = "11px system-ui";
-    ctx.textAlign = "right";
-    ctx.fillText(String(Math.round(max - ((max - min) * i) / 4)), pad.l - 6, y + 3);
+    ctx.textAlign = rtl ? "left" : "right";
+    const labelX = rtl ? pad.l + w + 6 : pad.l - 6;
+    ctx.fillText(String(Math.round(max - ((max - min) * i) / 4)), labelX, y + 3);
   }
 
   // area fill
@@ -239,13 +248,13 @@ function drawChart(canvas, values, label) {
   grad.addColorStop(1, accent + "00");
   ctx.beginPath();
   data.forEach((v, i) => {
-    const x = pad.l + (data.length === 1 ? w / 2 : (w * i) / (data.length - 1));
+    const x = pointX(i);
     const y = pad.t + h - ((v - min) / (max - min)) * h;
     if (i === 0) ctx.moveTo(x, y);
     else ctx.lineTo(x, y);
   });
-  ctx.lineTo(pad.l + (data.length === 1 ? w / 2 : w), pad.t + h);
-  ctx.lineTo(pad.l, pad.t + h);
+  ctx.lineTo(pointX(data.length - 1), pad.t + h);
+  ctx.lineTo(pointX(0), pad.t + h);
   ctx.closePath();
   ctx.fillStyle = grad;
   ctx.fill();
@@ -254,7 +263,7 @@ function drawChart(canvas, values, label) {
   ctx.lineWidth = 2;
   ctx.beginPath();
   data.forEach((v, i) => {
-    const x = pad.l + (data.length === 1 ? w / 2 : (w * i) / (data.length - 1));
+    const x = pointX(i);
     const y = pad.t + h - ((v - min) / (max - min)) * h;
     if (i === 0) ctx.moveTo(x, y);
     else ctx.lineTo(x, y);
@@ -263,7 +272,7 @@ function drawChart(canvas, values, label) {
 
   ctx.fillStyle = accent;
   data.forEach((v, i) => {
-    const x = pad.l + (data.length === 1 ? w / 2 : (w * i) / (data.length - 1));
+    const x = pointX(i);
     const y = pad.t + h - ((v - min) / (max - min)) * h;
     ctx.beginPath();
     ctx.arc(x, y, 3, 0, Math.PI * 2);
