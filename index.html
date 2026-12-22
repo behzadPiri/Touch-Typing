@@ -1,20 +1,89 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="مربی تایپ ده انگشتی — تمرین فارسی و انگلیسی" />
   <title>مربی تایپ — Touch Typing Trainer</title>
+  <script>
+    /* Apply saved language/theme/font-size before first paint (no FOUC). */
+    (function () {
+      try {
+        var ui = JSON.parse(localStorage.getItem("ttt.ui.v1") || "{}") || {};
+        var s = JSON.parse(localStorage.getItem("ttt.settings.v1") || "{}") || {};
+        var lang = ui.lang === "en" ? "en" : "fa";
+        var root = document.documentElement;
+        root.lang = lang;
+        root.dir = lang === "fa" ? "rtl" : "ltr";
+        root.dataset.theme = s.theme || "dark";
+        root.dataset.bootLang = lang;
+        root.style.fontSize = ({ small: 14, medium: 16, large: 18 }[s.fontSize] || 16) + "px";
+      } catch (e) { /* ignore */ }
+    })();
+  </script>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/components.css" />
   <link rel="stylesheet" href="css/pages.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Baloo+Bhaijaan+2:wght@400;500;600;700&family=Lalezar&family=Markazi+Text:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/states.css" />
+  <noscript><style>#boot-screen{display:none!important}</style></noscript>
 </head>
-<body data-theme="dark" data-lang="fa">
+<body data-lang="fa">
+  <script>
+    (function () {
+      try {
+        var ui = JSON.parse(localStorage.getItem("ttt.ui.v1") || "{}") || {};
+        var s = JSON.parse(localStorage.getItem("ttt.settings.v1") || "{}") || {};
+        var lang = ui.lang === "en" ? "en" : "fa";
+        document.body.dataset.lang = lang;
+        document.body.dataset.fontSize = s.fontSize || "medium";
+      } catch (e) { /* ignore */ }
+    })();
+  </script>
+
+  <div id="boot-screen" class="st-boot" role="status" aria-live="polite">
+    <div class="st-boot__inner">
+      <div class="st-scene st-scene--loading" aria-hidden="true">
+        <span class="st-orbit-ring st-load-ring"></span>
+        <div class="st-load-board">
+          <span class="st-load-plate"></span>
+          <div class="st-load-rows">
+            <div class="st-load-row">
+              <span class="k3d st-load-key" style="--i:0"><span class="k3d__side k3d__side--back"></span><span class="k3d__side k3d__side--left"></span><span class="k3d__side k3d__side--right"></span><span class="k3d__side k3d__side--front"></span><span class="k3d__top">T</span></span>
+              <span class="k3d st-load-key" style="--i:1"><span class="k3d__side k3d__side--back"></span><span class="k3d__side k3d__side--left"></span><span class="k3d__side k3d__side--right"></span><span class="k3d__side k3d__side--front"></span><span class="k3d__top">O</span></span>
+              <span class="k3d st-load-key" style="--i:2"><span class="k3d__side k3d__side--back"></span><span class="k3d__side k3d__side--left"></span><span class="k3d__side k3d__side--right"></span><span class="k3d__side k3d__side--front"></span><span class="k3d__top">U</span></span>
+              <span class="k3d st-load-key" style="--i:3"><span class="k3d__side k3d__side--back"></span><span class="k3d__side k3d__side--left"></span><span class="k3d__side k3d__side--right"></span><span class="k3d__side k3d__side--front"></span><span class="k3d__top">C</span></span>
+              <span class="k3d st-load-key" style="--i:4"><span class="k3d__side k3d__side--back"></span><span class="k3d__side k3d__side--left"></span><span class="k3d__side k3d__side--right"></span><span class="k3d__side k3d__side--front"></span><span class="k3d__top">H</span></span>
+            </div>
+            <div class="st-load-row st-load-row--b">
+              <span class="k3d st-load-key" style="--i:5"><span class="k3d__side k3d__side--back"></span><span class="k3d__side k3d__side--left"></span><span class="k3d__side k3d__side--right"></span><span class="k3d__side k3d__side--front"></span><span class="k3d__top">T</span></span>
+              <span class="k3d st-load-key" style="--i:6"><span class="k3d__side k3d__side--back"></span><span class="k3d__side k3d__side--left"></span><span class="k3d__side k3d__side--right"></span><span class="k3d__side k3d__side--front"></span><span class="k3d__top">Y</span></span>
+              <span class="k3d st-load-key" style="--i:7"><span class="k3d__side k3d__side--back"></span><span class="k3d__side k3d__side--left"></span><span class="k3d__side k3d__side--right"></span><span class="k3d__side k3d__side--front"></span><span class="k3d__top">P</span></span>
+              <span class="k3d st-load-key" style="--i:8"><span class="k3d__side k3d__side--back"></span><span class="k3d__side k3d__side--left"></span><span class="k3d__side k3d__side--right"></span><span class="k3d__side k3d__side--front"></span><span class="k3d__top">E</span></span>
+              <span class="k3d st-load-key" style="--i:9"><span class="k3d__side k3d__side--back"></span><span class="k3d__side k3d__side--left"></span><span class="k3d__side k3d__side--right"></span><span class="k3d__side k3d__side--front"></span><span class="k3d__top">S</span></span>
+            </div>
+          </div>
+        </div>
+        <span class="st-floor-shadow"></span>
+      </div>
+      <div class="st-boot__brand">
+        <span class="st-only-fa">مربی تایپ</span>
+        <span class="st-only-en">Touch Typing</span>
+      </div>
+      <p class="st-boot__title">
+        <span class="st-only-fa">در حال آماده‌سازی صفحه‌کلید…</span>
+        <span class="st-only-en">Preparing your keyboard…</span>
+        <span class="st-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      </p>
+      <p class="st-boot__hint">
+        <span class="st-only-fa">کمی صبر کن، صفحه دارد آماده می‌شود…</span>
+        <span class="st-only-en">Just a moment — getting things ready…</span>
+      </p>
+      <div class="st-progress" aria-hidden="true"><i></i></div>
+    </div>
+  </div>
+
   <div id="app" class="app-shell">
     <aside class="sidebar" id="sidebar" aria-label="ناوبری اصلی">
       <div class="sidebar-brand">

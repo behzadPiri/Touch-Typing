@@ -1,8 +1,10 @@
-/** Hash-based SPA router */
+/** Hash-based SPA router with not-found & error hooks */
 
 const routes = new Map();
 let current = null;
 let onChange = null;
+let onNotFound = null;
+let onError = null;
 
 export function registerRoute(name, handler) {
   routes.set(name, handler);
@@ -10,6 +12,14 @@ export function registerRoute(name, handler) {
 
 export function setRouteChangeHandler(fn) {
   onChange = fn;
+}
+
+export function setNotFoundHandler(fn) {
+  onNotFound = fn;
+}
+
+export function setErrorHandler(fn) {
+  onError = fn;
 }
 
 export function parseHash() {
@@ -28,11 +38,19 @@ export function navigate(name, params = []) {
 }
 
 export function runRoute() {
-  const { name, params } = parseHash();
-  const handler = routes.get(name) || routes.get("home");
-  current = { name, params };
-  if (onChange) onChange(name, params);
-  if (handler) handler(params);
+  const parsed = parseHash();
+  const { name, params } = parsed;
+  current = parsed;
+  try {
+    if (onChange) onChange(name, params);
+    const handler = routes.get(name);
+    if (handler) handler(params);
+    else if (onNotFound) onNotFound(parsed);
+    else if (routes.has("home")) routes.get("home")(params);
+  } catch (error) {
+    if (onError) onError(error, parsed);
+    else throw error;
+  }
 }
 
 export function startRouter() {

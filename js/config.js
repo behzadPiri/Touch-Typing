@@ -7,7 +7,11 @@ export const STORAGE_KEYS = {
   ui: "ttt.ui.v1",
   keyStats: "ttt.keyStats.v1",
   achievements: "ttt.achievements.v1",
+  xp: "ttt.xp.v1",
 };
+
+/** Root font-size (px) for the size setting — rem tokens scale from here. */
+export const FONT_SIZE_PX = { small: 14, medium: 16, large: 18 };
 
 export const DEFAULT_SETTINGS = {
   theme: "dark",
@@ -151,6 +155,20 @@ export const UI_STRINGS = {
     keepGoing: "ادامه بده!",
     almost: "تقریباً آماده‌ای",
     needWork: "هنوز به حد نصاب نرسیدی",
+    combo: "کمبو",
+    review: "مرور",
+    tapToType: "برای باز شدن کیبورد لمس کنید",
+    invalidFile: "فایل نامعتبر است",
+    space: "فاصله",
+    goHome: "بازگشت به خانه",
+    notFoundEyebrow: "خطای ۴۰۴ · صفحه پیدا نشد",
+    pageNotFound: "این صفحه پیدا نشد",
+    pageNotFoundBody: "آدرسی که دنبالش بودی وجود ندارد یا جابه‌جا شده است. از منوی کنار یا دکمه‌های زیر ادامه بده.",
+    lessonNotFound: "این درس پیدا نشد",
+    lessonNotFoundBody: "مرحله‌ای که خواستی باز کنی در این مسیر وجود ندارد. به مسیر آموزشی برگرد و یک مرحله را انتخاب کن.",
+    errorEyebrow: "خطای برنامه",
+    errorTitle: "مشکلی پیش آمد!",
+    errorBody: "یک خطای غیرمنتظره رخ داد. می‌توانی دوباره تلاش کنی؛ پیشرفت و تنظیماتت در حافظه دستگاه محفوظ است.",
   },
   en: {
     appName: "Touch Typing",
@@ -248,6 +266,20 @@ export const UI_STRINGS = {
     keepGoing: "Keep going!",
     almost: "Almost ready",
     needWork: "Not quite there yet",
+    combo: "Combo",
+    review: "Review",
+    tapToType: "Tap to open the keyboard",
+    invalidFile: "Invalid file",
+    space: "Space",
+    goHome: "Back to home",
+    notFoundEyebrow: "404 error · Not found",
+    pageNotFound: "This page was not found",
+    pageNotFoundBody: "The address you followed doesn't exist or has moved. Use the sidebar or one of the buttons below to keep going.",
+    lessonNotFound: "This lesson was not found",
+    lessonNotFoundBody: "The stage you tried to open doesn't exist on this track. Head back to the curriculum and pick a stage.",
+    errorEyebrow: "App error",
+    errorTitle: "Something went wrong!",
+    errorBody: "An unexpected error occurred. You can try again — your progress and settings are safe in local storage.",
   },
 };
 

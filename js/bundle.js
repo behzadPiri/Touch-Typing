@@ -43,7 +43,7 @@
       desc: "کلمات کوتاهی که فقط با حروف ردیف خانه ساخته می‌شوند.",
       type: "words",
       chars: "شسیبلاتنمکگ",
-      words: ["بسی", "کل", "ملل", "تمک", "نبک", "سک", "لب", "تل", "کش", "مش", "کب", "نبش", "سنب", "بسک", "تلنگ", "کمل", "نبش", "مسک"],
+      words: ["بسی", "سیب", "کل", "گل", "لب", "نمک", "ملی", "ملل", "سلام", "کتاب", "مکتب", "کلاس", "گلاب", "مسکن", "بستان", "بستنی", "مکان", "کمان", "مکانی", "بنیان", "کلمات", "مکاتب", "تسلیم", "مبتلا", "مکالمات", "سلامت"],
       minWpm: 12,
       minAccuracy: 92
     },
@@ -71,7 +71,7 @@
       desc: "تمرین کلمات پرتکرار با حروف ردیف بالا و خانه.",
       type: "words",
       chars: "شسیبلاتنمکگضصثقفغعهخحجچ",
-      words: ["سلام", "کتاب", "خانه", "حکمت", "عشق", "فهم", "حقیقت", "تقدیر", "تقدیم", "شمع", "چشم", "جمله", "خوش", "خلق", "تخفیف", "زخم", "عاقبت", "حکیم"],
+      words: ["سلام", "کتاب", "خانه", "حکمت", "عشق", "فهم", "حقیقت", "تحقیق", "تفکیک", "شمع", "چشم", "جمله", "مشق", "خلق", "تخفیف", "قفس", "عاقبت", "حکیم"],
       minWpm: 14,
       minAccuracy: 92
     },
@@ -98,7 +98,7 @@
       title: "کلمات رایج فارسی",
       desc: "کلمات پرتکرار با الفبای کامل.",
       type: "words",
-      chars: "ضصثقفغعهخحجچشسیبلاتنمکگظطزرذدپو. ",
+      chars: "ضصثقفغعهخحجچشسیبلاتنمکگظطزرذدپو. آ",
       words: ["و", "در", "به", "که", "این", "را", "با", "است", "برای", "آن", "یک", "خود", "تا", "کرد", "بر", "هم", "نیز", "گفت", "می", "شود", "بود", "داشت", "از", "اما", "دو", "یا", "پس", "اگر", "همه", "باید", "های", "من", "ما", "آنها", "می‌شود", "باید", "کنند", "شد", "هست", "نبود", "حالا", "روز", "شب", "خوب", "بد", "بزرگ", "کوچک", "نوشتن", "خواندن"],
       minWpm: 16,
       minAccuracy: 93
@@ -106,9 +106,9 @@
     {
       id: "fa-12-numbers",
       title: "ردیف اعداد",
-      desc: "تمرین ارقام ۱ تا ۰ (یا 1 تا 0).",
+      desc: "تمرین ارقام فارسی ۱ تا ۰ روی ردیف اعداد.",
       type: "chars",
-      chars: "1234567890",
+      chars: "۱۲۳۴۵۶۷۸۹۰",
       minWpm: 10,
       minAccuracy: 90
     },
@@ -179,7 +179,7 @@
       title: "کلمات بسیار پرتکرار",
       desc: "پرکاربردترین کلمات زبان فارسی را روان تایپ کن.",
       type: "words",
-      chars: "ضصثقفغعهخحجچشسیبلاتنمکگظطزرذدپو",
+      chars: "ضصثقفغعهخحجچشسیبلاتنمکگظطزرذدپوآ",
       words: ["و", "در", "به", "که", "این", "را", "با", "است", "برای", "آن", "یک", "خود", "تا", "کرد", "بر", "هم", "نیز", "گفت", "می", "شود", "بود", "از", "اما", "اگر", "همه", "باید", "من", "ما", "شد", "هست", "روز", "خوب", "بزرگ", "کتاب", "خانه", "کار"],
       minWpm: 22,
       minAccuracy: 95
@@ -233,11 +233,11 @@
       title: "جمله‌های نگارشی",
       desc: "تمرین علائم نگارشی در جریان جمله.",
       type: "sentences",
-      chars: "ضصثقفغعهخحجچشسیبلاتنمکگظطزرذدپو. ،؟؛«»",
+      chars: "ضصثقفغعهخحجچشسیبلاتنمکگظطزرذدپو. ،؟؛«»-",
       sentences: [
         "آیا تمرین امروز را انجام دادی؟",
         "او گفت: «تمرین، کلید موفقیت است.»",
-        "دقت، سرعت؛ سرعت، دقت — هر دو مهم‌اند.",
+        "دقت، سرعت؛ سرعت، دقت - هر دو مهم‌اند.",
         "نه عجله کن، نه تنبلی؛ فقط ادامه بده.",
         "بهتر است آرام شروع کنی، اما پیوسته ادامه دهی."
       ],
@@ -344,27 +344,27 @@
     {
       id: "en-01-home-intro",
       title: "Home Row Position",
-      desc: "Place your fingers on the home row: A S D F and J K L ;. Feel the bumps on F and J.",
+      desc: "Place your fingers on the home row: A S D F G and H J K L ;. Feel the bumps on F and J.",
       type: "intro",
-      chars: "asdfjkl;",
+      chars: "asdfghjkl;",
       minWpm: 0,
       minAccuracy: 0
     },
     {
       id: "en-02-home-left",
       title: "Left Home Keys",
-      desc: "Practice A, S, D, F with your left hand. Keep fingers curved and relaxed.",
+      desc: "Practice A, S, D, F, G with your left hand. Keep fingers curved and relaxed.",
       type: "chars",
-      chars: "asdf",
+      chars: "asdfg",
       minWpm: 8,
       minAccuracy: 90
     },
     {
       id: "en-03-home-right",
       title: "Right Home Keys",
-      desc: "Practice J, K, L, ; with your right hand. Index rests on J.",
+      desc: "Practice H, J, K, L, ; with your right hand. Index rests on J.",
       type: "chars",
-      chars: "jkl;",
+      chars: "hjkl;",
       minWpm: 8,
       minAccuracy: 90
     },
@@ -373,7 +373,7 @@
       title: "Full Home Row",
       desc: "Combine both hands on the full home row without looking down.",
       type: "chars",
-      chars: "asdfjkl;",
+      chars: "asdfghjkl;",
       minWpm: 10,
       minAccuracy: 92
     },
@@ -382,8 +382,8 @@
       title: "Home Row Words",
       desc: "Type short words that only use home-row letters.",
       type: "words",
-      chars: "asdfjkl;",
-      words: ["as", "ad", "ask", "sad", "dad", "lad", "flask", "half", "gaff", "hall", "fall", "dash", "flash", "salad", "gala", "flask"],
+      chars: "asdfghjkl;",
+      words: ["as", "ad", "ask", "sad", "dad", "lad", "flag", "flask", "half", "gaff", "hall", "fall", "dash", "flash", "salad", "gala"],
       minWpm: 12,
       minAccuracy: 92
     },
@@ -509,7 +509,7 @@
       chars: `abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 .,'"!?()-_;:/`,
       sentences: [
         "In 2024, more than 60% of knowledge workers said typing speed affected their daily productivity.",
-        "The best keyboard layouts minimize finger travel; QWERTY was designed for typewriters, not modern efficiency — yet it remains the global standard.",
+        "The best keyboard layouts minimize finger travel; QWERTY was designed for typewriters, not modern efficiency - yet it remains the global standard.",
         "Practice tip: set a timer for 5 minutes, type a paragraph you enjoy, and note your WPM and accuracy. Compare tomorrow's numbers with today's."
       ],
       caseSensitive: true,
@@ -589,7 +589,7 @@
         "Can you type this without looking?",
         'She said, "Practice makes perfect."',
         "Accuracy first; speed follows.",
-        "Don't rush — stay calm and keep going.",
+        "Don't rush - stay calm and keep going.",
         "It's better to start slow than to quit early."
       ],
       minWpm: 16,
@@ -683,8 +683,10 @@
     history: "ttt.history.v1",
     ui: "ttt.ui.v1",
     keyStats: "ttt.keyStats.v1",
-    achievements: "ttt.achievements.v1"
+    achievements: "ttt.achievements.v1",
+    xp: "ttt.xp.v1"
   };
+  var FONT_SIZE_PX = { small: 14, medium: 16, large: 18 };
   var DEFAULT_SETTINGS = {
     theme: "dark",
     fontSize: "medium",
@@ -823,7 +825,21 @@
       introTitle: "جایگاه دست‌ها",
       keepGoing: "ادامه بده!",
       almost: "تقریباً آماده‌ای",
-      needWork: "هنوز به حد نصاب نرسیدی"
+      needWork: "هنوز به حد نصاب نرسیدی",
+      combo: "کمبو",
+      review: "مرور",
+      tapToType: "برای باز شدن کیبورد لمس کنید",
+      invalidFile: "فایل نامعتبر است",
+      space: "فاصله",
+      goHome: "بازگشت به خانه",
+      notFoundEyebrow: "خطای ۴۰۴ · صفحه پیدا نشد",
+      pageNotFound: "این صفحه پیدا نشد",
+      pageNotFoundBody: "آدرسی که دنبالش بودی وجود ندارد یا جابه‌جا شده است. از منوی کنار یا دکمه‌های زیر ادامه بده.",
+      lessonNotFound: "این درس پیدا نشد",
+      lessonNotFoundBody: "مرحله‌ای که خواستی باز کنی در این مسیر وجود ندارد. به مسیر آموزشی برگرد و یک مرحله را انتخاب کن.",
+      errorEyebrow: "خطای برنامه",
+      errorTitle: "مشکلی پیش آمد!",
+      errorBody: "یک خطای غیرمنتظره رخ داد. می‌توانی دوباره تلاش کنی؛ پیشرفت و تنظیماتت در حافظه دستگاه محفوظ است."
     },
     en: {
       appName: "Touch Typing",
@@ -920,7 +936,21 @@
       introTitle: "Hand position",
       keepGoing: "Keep going!",
       almost: "Almost ready",
-      needWork: "Not quite there yet"
+      needWork: "Not quite there yet",
+      combo: "Combo",
+      review: "Review",
+      tapToType: "Tap to open the keyboard",
+      invalidFile: "Invalid file",
+      space: "Space",
+      goHome: "Back to home",
+      notFoundEyebrow: "404 error · Not found",
+      pageNotFound: "This page was not found",
+      pageNotFoundBody: "The address you followed doesn't exist or has moved. Use the sidebar or one of the buttons below to keep going.",
+      lessonNotFound: "This lesson was not found",
+      lessonNotFoundBody: "The stage you tried to open doesn't exist on this track. Head back to the curriculum and pick a stage.",
+      errorEyebrow: "App error",
+      errorTitle: "Something went wrong!",
+      errorBody: "An unexpected error occurred. You can try again — your progress and settings are safe in local storage."
     }
   };
   function t(lang, key) {
@@ -1007,6 +1037,7 @@
       localStorage.removeItem(STORAGE_KEYS.history);
       localStorage.removeItem(STORAGE_KEYS.keyStats);
       localStorage.removeItem(STORAGE_KEYS.achievements);
+      localStorage.removeItem(STORAGE_KEYS.xp);
     } catch {
     }
   }
@@ -1045,23 +1076,51 @@
     }
   }
   function exportAllData() {
-    const out = { version: 1, exportedAt: (/* @__PURE__ */ new Date()).toISOString() };
+    const out = { version: 2, exportedAt: (/* @__PURE__ */ new Date()).toISOString(), data: {} };
     for (const [k, key] of Object.entries(STORAGE_KEYS)) {
       try {
         const raw = localStorage.getItem(key);
-        out[k] = raw ? JSON.parse(raw) : null;
+        out.data[k] = raw ? JSON.parse(raw) : null;
       } catch {
-        out[k] = null;
+        out.data[k] = null;
       }
     }
+    Object.assign(out, out.data);
     return out;
+  }
+  function readPayloadValue(payload, logicalKey) {
+    if (payload.data && typeof payload.data === "object" && logicalKey in payload.data) {
+      return payload.data[logicalKey];
+    }
+    if (logicalKey in payload) return payload[logicalKey];
+    const full = STORAGE_KEYS[logicalKey];
+    if (full in payload) return payload[full];
+    return void 0;
   }
   function importAllData(payload) {
     if (!payload || typeof payload !== "object") throw new Error("invalid");
-    for (const key of Object.values(STORAGE_KEYS)) {
-      if (key in payload && payload[key] != null) {
-        localStorage.setItem(key, JSON.stringify(payload[key]));
-      }
+    let written = 0;
+    for (const [logicalKey, storageKey] of Object.entries(STORAGE_KEYS)) {
+      const value = readPayloadValue(payload, logicalKey);
+      if (value == null) continue;
+      localStorage.setItem(storageKey, JSON.stringify(value));
+      written += 1;
+    }
+    if (!written) throw new Error("empty");
+    return written;
+  }
+  function loadXp() {
+    try {
+      const value = safeParse(localStorage.getItem(STORAGE_KEYS.xp), 0);
+      return Number.isFinite(Number(value)) ? Math.max(0, Number(value)) : 0;
+    } catch {
+      return 0;
+    }
+  }
+  function saveXp(value) {
+    try {
+      localStorage.setItem(STORAGE_KEYS.xp, String(Math.max(0, Math.round(value || 0))));
+    } catch {
     }
   }
 
@@ -1232,8 +1291,7 @@
     ui: loadUi(),
     keyStats: loadKeyStats(),
     achievements: loadAchievements(),
-    xp: Number(localStorage.getItem("ttt.xp.v1") || 0),
-    session: null
+    xp: loadXp()
   };
   state.lang = state.ui.lang || "fa";
   function notify(type = "any") {
@@ -1257,7 +1315,7 @@
     document.body.dataset.lang = state.lang;
   }
   function applyTheme() {
-    document.body.dataset.theme = state.settings.theme || "dark";
+    document.documentElement.dataset.theme = state.settings.theme || "dark";
   }
   function applyFonts() {
     const { FONTS_FA: FONTS_FA2, FONTS_EN: FONTS_EN2 } = window.__TTT_FONTS__ || {};
@@ -1267,10 +1325,16 @@
     if (en) document.documentElement.style.setProperty("--font-en", en.stack);
     document.documentElement.style.setProperty("--font-ui", fa?.stack || "");
   }
+  function applyFontSize() {
+    const size = state.settings.fontSize || "medium";
+    document.documentElement.style.fontSize = `${FONT_SIZE_PX[size] || FONT_SIZE_PX.medium}px`;
+    document.body.dataset.fontSize = size;
+  }
   function applySettings() {
     applyTheme();
     applyDocumentLang();
     applyFonts();
+    applyFontSize();
     setVolume(state.settings.soundEnabled === false ? 0 : state.settings.soundVolume || 0.55);
     setSoundFlags({
       key: state.settings.keySound !== false,
@@ -1368,7 +1432,14 @@
     for (let i = 0; i < lessons.length; i++) {
       if (!track.scores[lessons[i].id]?.passed) return i;
     }
-    return lessons.length - 1;
+    return -1;
+  }
+  function addXp(amount) {
+    const gain = Math.max(0, Math.round(amount || 0));
+    state.xp = Math.max(0, (state.xp || 0) + gain);
+    saveXp(state.xp);
+    notify("xp");
+    return state.xp;
   }
   function unlockAudioOnGesture() {
     unlockAudio();
@@ -1384,11 +1455,19 @@
   var routes = /* @__PURE__ */ new Map();
   var current = null;
   var onChange = null;
+  var onNotFound = null;
+  var onError = null;
   function registerRoute(name, handler) {
     routes.set(name, handler);
   }
   function setRouteChangeHandler(fn) {
     onChange = fn;
+  }
+  function setNotFoundHandler(fn) {
+    onNotFound = fn;
+  }
+  function setErrorHandler(fn) {
+    onError = fn;
   }
   function parseHash() {
     const raw = location.hash.replace(/^#\/?/, "");
@@ -1404,16 +1483,35 @@
     }
   }
   function runRoute() {
-    const { name, params } = parseHash();
-    const handler = routes.get(name) || routes.get("home");
-    current = { name, params };
-    if (onChange) onChange(name, params);
-    if (handler) handler(params);
+    const parsed = parseHash();
+    const { name, params } = parsed;
+    current = parsed;
+    try {
+      if (onChange) onChange(name, params);
+      const handler = routes.get(name);
+      if (handler) handler(params);
+      else if (onNotFound) onNotFound(parsed);
+      else if (routes.has("home")) routes.get("home")(params);
+    } catch (error) {
+      if (onError) onError(error, parsed);
+      else throw error;
+    }
   }
   function startRouter() {
     window.addEventListener("hashchange", runRoute);
     if (!location.hash) location.hash = "#/home";
     else runRoute();
+  }
+
+  // js/shared/direction.js
+  function isRTL(lang) {
+    return lang === "fa";
+  }
+  function forwardArrow(lang) {
+    return isRTL(lang) ? "←" : "→";
+  }
+  function backArrow(lang) {
+    return isRTL(lang) ? "→" : "←";
   }
 
   // js/scoring.js
@@ -1447,12 +1545,13 @@
     };
   }
   function starsFor({ wpm, accuracy, minWpm, minAccuracy }) {
-    const meetsSpeed = wpm >= minWpm;
-    const meetsAcc = accuracy >= minAccuracy;
-    if (!meetsSpeed || !meetsAcc) return 0;
+    const practice = !minWpm && !minAccuracy;
+    const targetWpm = practice ? 20 : minWpm;
+    const targetAcc = practice ? 90 : minAccuracy;
+    if (wpm < targetWpm || accuracy < targetAcc) return 0;
     let stars = 1;
-    if (accuracy >= Math.min(100, minAccuracy + 3) && wpm >= minWpm * 1.1) stars = 2;
-    if (accuracy >= Math.min(100, minAccuracy + 5) && wpm >= minWpm * 1.25) stars = 3;
+    if (accuracy >= Math.min(99, targetAcc + 3) && wpm >= targetWpm * 1.1) stars = 2;
+    if (accuracy >= Math.min(99, targetAcc + 6) && wpm >= targetWpm * 1.25) stars = 3;
     return stars;
   }
   function passedStage({ wpm, accuracy, minWpm, minAccuracy }) {
@@ -1558,6 +1657,8 @@
     const enDone = enLessons.length > 0 && enLessons.every((l) => enProg.scores[l.id]?.passed);
     const faIdx = firstUnfinishedIndex("fa");
     const enIdx = firstUnfinishedIndex("en");
+    const faStart = faIdx < 0 ? 0 : faIdx;
+    const enStart = enIdx < 0 ? 0 : enIdx;
     const summary = summarizeHistory(state.history);
     const { streak, todayDone, activeDays } = computeStreak(state.history);
     const todayCount = sessionsToday(state.history);
@@ -1611,10 +1712,10 @@
         </div>
         <div class="continue-actions">
           <button type="button" class="btn btn-primary" data-go-fa>
-            ${faProg.unlocked > 0 || faPassed > 0 ? L("continue") : L("start")} · فارسی
+            ${faDone ? L("review") : faProg.unlocked > 0 || faPassed > 0 ? L("continue") : L("start")} · فارسی
           </button>
           <button type="button" class="btn btn-secondary" data-go-en>
-            ${enProg.unlocked > 0 || enPassed > 0 ? L("continue") : L("start")} · English
+            ${enDone ? L("review") : enProg.unlocked > 0 || enPassed > 0 ? L("continue") : L("start")} · English
           </button>
           <button type="button" class="btn btn-ghost" data-go-practice>${L("practice")}</button>
         </div>
@@ -1634,7 +1735,7 @@
               <span>${faPassed}/${faLessons.length}</span>
             </div>
             <div class="progress-bar"><i style="width:${Math.round(faPassed / Math.max(faLessons.length, 1) * 100)}%"></i></div>
-            <span class="track-cta">${faDone ? L("done") : faPassed > 0 ? L("continue") : L("start")} →</span>
+            <span class="track-cta">${faDone ? L("done") : faPassed > 0 ? L("continue") : L("start")} ${forwardArrow(lang)}</span>
           </button>
           <button type="button" class="track-card" data-track="en">
             <div class="track-flag">English</div>
@@ -1644,7 +1745,7 @@
               <span>${enPassed}/${enLessons.length}</span>
             </div>
             <div class="progress-bar"><i style="width:${Math.round(enPassed / Math.max(enLessons.length, 1) * 100)}%"></i></div>
-            <span class="track-cta">${enDone ? L("done") : enPassed > 0 ? L("continue") : L("start")} →</span>
+            <span class="track-cta">${enDone ? L("done") : enPassed > 0 ? L("continue") : L("start")} ${forwardArrow(lang)}</span>
           </button>
         </div>
       </section>
@@ -1715,13 +1816,11 @@
     });
     root.querySelector("[data-go-fa]")?.addEventListener("click", () => {
       setLang("fa");
-      const i = firstUnfinishedIndex("fa");
-      navigate("lesson", ["fa", String(i)]);
+      navigate("lesson", ["fa", String(faStart)]);
     });
     root.querySelector("[data-go-en]")?.addEventListener("click", () => {
       setLang("en");
-      const i = firstUnfinishedIndex("en");
-      navigate("lesson", ["en", String(i)]);
+      navigate("lesson", ["en", String(enStart)]);
     });
     root.querySelector('[data-action="practice"]')?.addEventListener("click", () => navigate("practice"));
     root.querySelector("[data-go-practice]")?.addEventListener("click", () => navigate("practice"));
@@ -1751,7 +1850,7 @@
           <p class="page-sub">${lang === "fa" ? "گام‌به‌گام از ردیف خانه تا تسلط کامل" : "From home row to full mastery"}</p>
         </div>
         <div class="header-actions">
-          <button type="button" class="btn btn-ghost" data-go="home">← ${L("back")}</button>
+          <button type="button" class="btn btn-ghost" data-go="home">${backArrow(lang)} ${L("back")}</button>
         </div>
       </header>
 
@@ -1779,7 +1878,7 @@
                   ${lesson.minAccuracy ? `<span class="badge">${L("minAcc")} ${lesson.minAccuracy}%</span>` : ""}
                 </div>
               </div>
-              <div class="stage-go" aria-hidden="true">${unlocked ? "→" : "🔒"}</div>
+              <div class="stage-go" aria-hidden="true">${unlocked ? forwardArrow(lang) : "🔒"}</div>
             </button>
           `;
     }).join("")}
@@ -2248,7 +2347,7 @@
           <p class="page-sub">${lang === "fa" ? "نوع تمرین را انتخاب کن؛ گزینه‌های غیرمرتبط خودکار مخفی می‌شوند" : "Pick a mode — unrelated options hide automatically"}</p>
         </div>
         <div class="header-actions">
-          <button type="button" class="btn btn-ghost" data-go="home">← ${L("back")}</button>
+          <button type="button" class="btn btn-ghost" data-go="home">${backArrow(lang)} ${L("back")}</button>
         </div>
       </header>
 
@@ -2494,260 +2593,6 @@
     return pick(pool, n).join(" ");
   }
 
-  // js/typing-engine.js
-  var TypingEngine = class {
-    /**
-     * @param {object} opts
-     * @param {string} opts.text
-     * @param {'fa'|'en'} opts.lang
-     * @param {boolean} [opts.caseSensitive]
-     * @param {boolean} [opts.soundEnabled]
-     * @param {boolean} [opts.strictMode] — wrong key does not advance
-     * @param {number} [opts.minWpm]
-     * @param {number} [opts.minAccuracy]
-     * @param {number} [opts.timeLimitMs]
-     * @param {(state) => void} [opts.onUpdate]
-     * @param {(result) => void} [opts.onComplete]
-     */
-    constructor(opts) {
-      this.text = opts.text || "";
-      this.chars = Array.from(this.text);
-      this.lang = opts.lang || "en";
-      this.caseSensitive = opts.caseSensitive !== false;
-      this.soundEnabled = opts.soundEnabled !== false;
-      this.strictMode = opts.strictMode === true;
-      this.minWpm = opts.minWpm || 0;
-      this.minAccuracy = opts.minAccuracy || 0;
-      this.timeLimitMs = opts.timeLimitMs || 0;
-      this.onUpdate = opts.onUpdate || (() => {
-      });
-      this.onComplete = opts.onComplete || (() => {
-      });
-      this.status = this.chars.map(() => "pending");
-      this.index = 0;
-      this.correctChars = 0;
-      this.totalTyped = 0;
-      this.incorrectChars = 0;
-      this.correctedErrors = 0;
-      this.rejectedKeys = 0;
-      this.keyStats = {};
-      this.startedAt = null;
-      this.endedAt = null;
-      this.finished = false;
-      this.destroyed = false;
-      this._raf = null;
-    }
-    get progressRatio() {
-      if (!this.chars.length) return 0;
-      return this.index / this.chars.length;
-    }
-    get remainingMs() {
-      if (!this.timeLimitMs || !this.startedAt) return this.timeLimitMs || 0;
-      return Math.max(0, this.timeLimitMs - (performance.now() - this.startedAt));
-    }
-    get elapsedMs() {
-      if (this.startedAt == null) return 0;
-      const end = this.endedAt != null ? this.endedAt : performance.now();
-      return Math.max(0, end - this.startedAt);
-    }
-    get nextChar() {
-      return this.chars[this.index] || null;
-    }
-    start() {
-      this.startedAt = performance.now();
-      this._tick();
-      this._emit();
-    }
-    abort() {
-      this._stopRaf();
-      if (!this.finished) {
-        this.finished = true;
-        this.endedAt = performance.now();
-        this._emit();
-      }
-    }
-    destroy() {
-      this.destroyed = true;
-      this._stopRaf();
-    }
-    _bumpKey(ch, ok) {
-      if (!ch || ch === " ") return;
-      const k = this.keyStats[ch] || (this.keyStats[ch] = { hits: 0, misses: 0 });
-      if (ok) k.hits += 1;
-      else k.misses += 1;
-    }
-    _norm(ch) {
-      if (ch == null) return ch;
-      let out = ch;
-      if (!this.caseSensitive && this.lang === "en") out = out.toLowerCase();
-      const code = out.codePointAt(0);
-      if (code === 8203 || code === 8204 || code === 8205 || code === 8206 || code === 8207 || code === 65279 || code === 1600) return "";
-      if (code === 160 || code === 5760 || code >= 8192 && code <= 8202 || code === 8239 || code === 8287 || code === 12288 || out === "	") return " ";
-      out = out.replace(/ـ/g, "");
-      out = out.replace(/ي/g, "ی").replace(/ى/g, "ی");
-      out = out.replace(/ك/g, "ک");
-      return out;
-    }
-    handleKey(key) {
-      if (this.finished) return { handled: false };
-      if (this.startedAt == null) this.start();
-      if (key === "Escape") {
-        this.abort();
-        return { handled: true, aborted: true };
-      }
-      if (key === "Backspace") {
-        if (this.index <= 0) return { handled: true, noop: true };
-        this.index -= 1;
-        if (this.status[this.index] === "correct") {
-          this.correctChars = Math.max(0, this.correctChars - 1);
-          this.correctedErrors += 1;
-        } else if (this.status[this.index] === "incorrect") {
-          this.incorrectChars = Math.max(0, this.incorrectChars - 1);
-        }
-        this.totalTyped = Math.max(0, this.totalTyped - 1);
-        this.status[this.index] = "pending";
-        this._emit();
-        return { handled: true, backspace: true };
-      }
-      if (key === "Enter") {
-        return this._typeChar("\n");
-      }
-      if (key == null || key.length !== 1) return { handled: false };
-      return this._typeChar(key);
-    }
-    _typeChar(key) {
-      if (this.finished) return { handled: false };
-      if (this.startedAt == null) this.start();
-      if (this.index >= this.chars.length) return { handled: true, done: true };
-      while (this.index < this.chars.length) {
-        const peek = this._norm(this.chars[this.index]);
-        if (peek === "" && this.chars[this.index] !== " ") {
-          this.status[this.index] = "correct";
-          this.index += 1;
-          continue;
-        }
-        break;
-      }
-      if (this.index >= this.chars.length) {
-        this._finish();
-        return { handled: true, ok: true, completed: true };
-      }
-      const expected = this._norm(this.chars[this.index]);
-      const actual = this._norm(key);
-      const ok = expected === actual || expected === " " && actual === " ";
-      if (this.strictMode && !ok) {
-        this.rejectedKeys += 1;
-        this.incorrectChars += 1;
-        this._bumpKey(expected, false);
-        if (this.soundEnabled) playKeyWrong();
-        this._emit({ rejected: true, expected: this.chars[this.index] });
-        return { handled: true, ok: false, rejected: true };
-      }
-      this.totalTyped += 1;
-      if (ok) {
-        this.status[this.index] = "correct";
-        this.correctChars += 1;
-        this._bumpKey(expected, true);
-        if (this.soundEnabled) playKeyCorrect();
-      } else {
-        this.status[this.index] = "incorrect";
-        this.incorrectChars += 1;
-        this._bumpKey(expected, false);
-        if (this.soundEnabled) playKeyWrong();
-      }
-      this.index += 1;
-      if (this.index >= this.chars.length) {
-        this._finish();
-        return { handled: true, ok, completed: true };
-      }
-      this._emit();
-      return { handled: true, ok };
-    }
-    _tick() {
-      if (this.finished || this.destroyed) return;
-      if (this.timeLimitMs > 0 && this.startedAt && performance.now() - this.startedAt >= this.timeLimitMs) {
-        this._finish(true);
-        return;
-      }
-      this._emit();
-      this._raf = requestAnimationFrame(() => this._tick());
-    }
-    _stopRaf() {
-      if (this._raf != null) {
-        cancelAnimationFrame(this._raf);
-        this._raf = null;
-      }
-    }
-    _buildResult(timedOut = false) {
-      const attempts = this.totalTyped + this.rejectedKeys;
-      const metrics = computeMetrics({
-        correctChars: this.correctChars,
-        totalTyped: Math.max(attempts, this.totalTyped),
-        incorrectChars: this.incorrectChars,
-        durationMs: this.elapsedMs,
-        correctedErrors: this.correctedErrors
-      });
-      const stars = starsFor({
-        wpm: metrics.wpm,
-        accuracy: metrics.accuracy,
-        minWpm: this.minWpm,
-        minAccuracy: this.minAccuracy
-      });
-      const completed = this.progressRatio >= 0.999;
-      let passed;
-      if (this.timeLimitMs > 0) {
-        const minProgress = this.strictMode ? 0.4 : 0.25;
-        const minAcc = Math.max(this.minAccuracy, 85);
-        passed = this.progressRatio >= minProgress && metrics.accuracy >= minAcc && metrics.wpm >= this.minWpm && this.correctChars > 0;
-      } else {
-        passed = completed && passedStage({
-          wpm: metrics.wpm,
-          accuracy: metrics.accuracy,
-          minWpm: this.minWpm,
-          minAccuracy: this.minAccuracy
-        });
-      }
-      const errorChars = Object.entries(this.keyStats).filter(([, v]) => v.misses > 0).sort((a, b) => b[1].misses - a[1].misses).slice(0, 8).map(([ch, v]) => ({ ch, misses: v.misses, hits: v.hits }));
-      return {
-        ...metrics,
-        stars: passed ? stars : 0,
-        passed,
-        timedOut,
-        completed,
-        progress: Math.round(this.progressRatio * 1e3) / 10,
-        lang: this.lang,
-        textLength: this.chars.length,
-        rejectedKeys: this.rejectedKeys,
-        keyStats: this.keyStats,
-        errorChars
-      };
-    }
-    _finish(timedOut = false) {
-      this._stopRaf();
-      this.finished = true;
-      this.endedAt = performance.now();
-      const result = this._buildResult(timedOut);
-      if (this.soundEnabled && result.passed) playStageComplete();
-      this._emit();
-      this.onComplete(result);
-    }
-    _emit(extra = null) {
-      if (this.destroyed) return;
-      const result = this._buildResult(false);
-      this.onUpdate({
-        index: this.index,
-        status: this.status,
-        chars: this.chars,
-        remainingMs: this.remainingMs,
-        progress: this.progressRatio,
-        result,
-        finished: this.finished,
-        nextChar: this.nextChar,
-        ...extra || {}
-      });
-    }
-  };
-
   // js/data/keyboard-layouts.js
   var FINGER = {
     L_PINKY: "l-pinky",
@@ -2851,7 +2696,7 @@
   };
   var PHYSICAL_ROWS = [
     [
-      { code: "Backquote", labels: { en: ["`", "~"], fa: ["÷", "ُ"] } },
+      { code: "Backquote", labels: { en: ["`", "~"], fa: ["‍", "÷"] } },
       { code: "Digit1", labels: { en: ["1", "!"], fa: ["۱", "!"] } },
       { code: "Digit2", labels: { en: ["2", "@"], fa: ["۲", "٬"] } },
       { code: "Digit3", labels: { en: ["3", "#"], fa: ["۳", "٫"] } },
@@ -2862,47 +2707,47 @@
       { code: "Digit8", labels: { en: ["8", "*"], fa: ["۸", "*"] } },
       { code: "Digit9", labels: { en: ["9", "("], fa: ["۹", ")"] } },
       { code: "Digit0", labels: { en: ["0", ")"], fa: ["۰", "("] } },
-      { code: "Minus", labels: { en: ["-", "_"], fa: ["-", "_"] } },
+      { code: "Minus", labels: { en: ["-", "_"], fa: ["-", "ـ"] } },
       { code: "Equal", labels: { en: ["=", "+"], fa: ["=", "+"] } }
     ],
     [
       { code: "KeyQ", labels: { en: ["q", "Q"], fa: ["ض", "ْ"] } },
       { code: "KeyW", labels: { en: ["w", "W"], fa: ["ص", "ٌ"] } },
       { code: "KeyE", labels: { en: ["e", "E"], fa: ["ث", "ٍ"] } },
-      { code: "KeyR", labels: { en: ["r", "R"], fa: ["ق", "َ"] } },
+      { code: "KeyR", labels: { en: ["r", "R"], fa: ["ق", "ً"] } },
       { code: "KeyT", labels: { en: ["t", "T"], fa: ["ف", "ُ"] } },
       { code: "KeyY", labels: { en: ["y", "Y"], fa: ["غ", "ِ"] } },
-      { code: "KeyU", labels: { en: ["u", "U"], fa: ["ع", "ّ"] } },
-      { code: "KeyI", labels: { en: ["i", "I"], fa: ["ه", "ْ"] } },
-      { code: "KeyO", labels: { en: ["o", "O"], fa: ["خ", "ٔ"] } },
-      { code: "KeyP", labels: { en: ["p", "P"], fa: ["ح", "ٰ"] } },
-      { code: "BracketLeft", labels: { en: ["[", "{"], fa: ["ج", ""] } },
-      { code: "BracketRight", labels: { en: ["]", "}"], fa: ["چ", ""] } },
+      { code: "KeyU", labels: { en: ["u", "U"], fa: ["ع", "َ"] } },
+      { code: "KeyI", labels: { en: ["i", "I"], fa: ["ه", "ّ"] } },
+      { code: "KeyO", labels: { en: ["o", "O"], fa: ["خ", "]"] } },
+      { code: "KeyP", labels: { en: ["p", "P"], fa: ["ح", "["] } },
+      { code: "BracketLeft", labels: { en: ["[", "{"], fa: ["ج", "}"] } },
+      { code: "BracketRight", labels: { en: ["]", "}"], fa: ["چ", "{"] } },
       { code: "Backslash", labels: { en: ["\\", "|"], fa: ["\\", "|"] }, wide: true }
     ],
     [
-      { code: "KeyA", labels: { en: ["a", "A"], fa: ["ش", "ً"] } },
-      { code: "KeyS", labels: { en: ["s", "S"], fa: ["س", "ء"] } },
+      { code: "KeyA", labels: { en: ["a", "A"], fa: ["ش", "ؤ"] } },
+      { code: "KeyS", labels: { en: ["s", "S"], fa: ["س", "ئ"] } },
       { code: "KeyD", labels: { en: ["d", "D"], fa: ["ی", "ي"] } },
-      { code: "KeyF", labels: { en: ["f", "F"], fa: ["ب", ""] } },
-      { code: "KeyG", labels: { en: ["g", "G"], fa: ["ل", ""] } },
+      { code: "KeyF", labels: { en: ["f", "F"], fa: ["ب", "إ"] } },
+      { code: "KeyG", labels: { en: ["g", "G"], fa: ["ل", "أ"] } },
       { code: "KeyH", labels: { en: ["h", "H"], fa: ["ا", "آ"] } },
-      { code: "KeyJ", labels: { en: ["j", "J"], fa: ["ت", ""] } },
-      { code: "KeyK", labels: { en: ["k", "K"], fa: ["ن", ""] } },
-      { code: "KeyL", labels: { en: ["l", "L"], fa: ["م", ""] } },
-      { code: "Semicolon", labels: { en: [";", ":"], fa: ["ک", ""] } },
-      { code: "Quote", labels: { en: ["'", '"'], fa: ["گ", ""] } }
+      { code: "KeyJ", labels: { en: ["j", "J"], fa: ["ت", "ة"] } },
+      { code: "KeyK", labels: { en: ["k", "K"], fa: ["ن", "»"] } },
+      { code: "KeyL", labels: { en: ["l", "L"], fa: ["م", "«"] } },
+      { code: "Semicolon", labels: { en: [";", ":"], fa: ["ک", ":"] } },
+      { code: "Quote", labels: { en: ["'", '"'], fa: ["گ", "؛"] } }
     ],
     [
-      { code: "KeyZ", labels: { en: ["z", "Z"], fa: ["ظ", ""] } },
-      { code: "KeyX", labels: { en: ["x", "X"], fa: ["ط", ""] } },
+      { code: "KeyZ", labels: { en: ["z", "Z"], fa: ["ظ", "ك"] } },
+      { code: "KeyX", labels: { en: ["x", "X"], fa: ["ط", "ٓ"] } },
       { code: "KeyC", labels: { en: ["c", "C"], fa: ["ز", "ژ"] } },
-      { code: "KeyV", labels: { en: ["v", "V"], fa: ["ر", ""] } },
-      { code: "KeyB", labels: { en: ["b", "B"], fa: ["ذ", ""] } },
-      { code: "KeyN", labels: { en: ["n", "N"], fa: ["د", ""] } },
-      { code: "KeyM", labels: { en: ["m", "M"], fa: ["پ", ""] } },
-      { code: "Comma", labels: { en: [",", "<"], fa: ["و", ""] } },
-      { code: "Period", labels: { en: [".", ">"], fa: [".", ""] } },
+      { code: "KeyV", labels: { en: ["v", "V"], fa: ["ر", "ٰ"] } },
+      { code: "KeyB", labels: { en: ["b", "B"], fa: ["ذ", "‌"] } },
+      { code: "KeyN", labels: { en: ["n", "N"], fa: ["د", "ٔ"] } },
+      { code: "KeyM", labels: { en: ["m", "M"], fa: ["پ", "ء"] } },
+      { code: "Comma", labels: { en: [",", "<"], fa: ["و", ">"] } },
+      { code: "Period", labels: { en: [".", ">"], fa: [".", "<"] } },
       { code: "Slash", labels: { en: ["/", "?"], fa: ["/", "؟"] } }
     ],
     [
@@ -2962,6 +2807,7 @@
     k: "KeyK",
     l: "KeyL",
     ";": "Semicolon",
+    ":": "Semicolon",
     "'": "Quote",
     '"': "Quote",
     z: "KeyZ",
@@ -2981,7 +2827,6 @@
   };
   var CHAR_TO_CODE_FA = {
     "÷": "Backquote",
-    "ُ": "Backquote",
     "1": "Digit1",
     "۱": "Digit1",
     "!": "Digit1",
@@ -3014,45 +2859,74 @@
     "(": "Digit0",
     "-": "Minus",
     "_": "Minus",
+    "ـ": "Minus",
     "=": "Equal",
     "+": "Equal",
     ض: "KeyQ",
+    "ْ": "KeyQ",
     ص: "KeyW",
+    "ٌ": "KeyW",
     ث: "KeyE",
+    "ٍ": "KeyE",
     ق: "KeyR",
+    "ً": "KeyR",
     ف: "KeyT",
+    "ُ": "KeyT",
     غ: "KeyY",
+    "ِ": "KeyY",
     ع: "KeyU",
+    "َ": "KeyU",
     ه: "KeyI",
+    "ّ": "KeyI",
     خ: "KeyO",
+    "]": "KeyO",
     ح: "KeyP",
+    "[": "KeyP",
     ج: "BracketLeft",
+    "}": "BracketLeft",
     چ: "BracketRight",
+    "{": "BracketRight",
     "\\": "Backslash",
     "|": "Backslash",
     ش: "KeyA",
+    "ؤ": "KeyA",
     س: "KeyS",
+    "ئ": "KeyS",
     ی: "KeyD",
     ي: "KeyD",
     ب: "KeyF",
+    "إ": "KeyF",
     ل: "KeyG",
+    "أ": "KeyG",
     ا: "KeyH",
     آ: "KeyH",
     ت: "KeyJ",
+    "ة": "KeyJ",
     ن: "KeyK",
+    "»": "KeyK",
     م: "KeyL",
+    "«": "KeyL",
     ک: "Semicolon",
+    ":": "Semicolon",
     گ: "Quote",
+    "؛": "Quote",
     ظ: "KeyZ",
+    "ك": "KeyZ",
     ط: "KeyX",
+    "ٓ": "KeyX",
     ز: "KeyC",
-    ژ: "KeyC",
+    "ژ": "KeyC",
     ر: "KeyV",
+    "ٰ": "KeyV",
     ذ: "KeyB",
     د: "KeyN",
+    "ٔ": "KeyN",
     پ: "KeyM",
+    "ء": "KeyM",
     و: "Comma",
+    ">": "Comma",
     ".": "Period",
+    "<": "Period",
     "/": "Slash",
     "؟": "Slash",
     " ": "Space"
@@ -3072,81 +2946,89 @@
     if (!code) return null;
     return CODE_FINGER[code] || null;
   }
+  function fingersForChar(char, lang) {
+    const finger = fingerForChar(char, lang);
+    if (!finger) return [];
+    const fingers = [finger];
+    if (needsShift(char, lang)) {
+      fingers.push(finger.startsWith("l-") ? FINGER.R_PINKY : FINGER.L_PINKY);
+    }
+    return fingers;
+  }
+  var SHIFTED_CHARS = { fa: /* @__PURE__ */ new Set(), en: /* @__PURE__ */ new Set() };
+  for (const row of PHYSICAL_ROWS) {
+    for (const key of row) {
+      for (const lang of ["fa", "en"]) {
+        const shifted = key.labels[lang]?.[1];
+        const primary = key.labels[lang]?.[0];
+        if (shifted && shifted !== primary) SHIFTED_CHARS[lang].add(shifted);
+      }
+    }
+  }
   function needsShift(char, lang) {
     if (!char || char.length === 0) return false;
-    if (lang === "en") {
-      if (/[A-Z]/.test(char)) return true;
-      if (/[!@#$%^&*()_+{}|:"<>?~]/.test(char)) return true;
-      return false;
-    }
-    const shiftedFa = "ٌٍَُِّْٰءئؤ،؛؟ـ«»ۀٔژٓ";
-    return shiftedFa.includes(char);
+    return SHIFTED_CHARS[lang]?.has(char) ?? false;
   }
 
   // js/ui/keyboard.js
-  var LEFT_FINGERS = [FINGER.L_PINKY, FINGER.L_RING, FINGER.L_MIDDLE, FINGER.L_INDEX, FINGER.L_THUMB];
-  var RIGHT_FINGERS = [FINGER.R_THUMB, FINGER.R_INDEX, FINGER.R_MIDDLE, FINGER.R_RING, FINGER.R_PINKY];
-  function fingerTipPositions(hand) {
-    if (hand === "left") {
-      return [
-        { x: 18, h: 52 },
-        // pinky
-        { x: 38, h: 68 },
-        // ring
-        { x: 58, h: 74 },
-        // middle
-        { x: 78, h: 68 },
-        // index
-        { x: 100, h: 36, thumb: true }
-        // thumb
-      ];
-    }
-    return [
-      { x: 100, h: 36, thumb: true },
-      { x: 78, h: 68 },
-      { x: 58, h: 74 },
-      { x: 38, h: 68 },
-      { x: 18, h: 52 }
-    ];
-  }
-  function handSvg(hand, activeFinger) {
-    const fingers = hand === "left" ? LEFT_FINGERS : RIGHT_FINGERS;
-    const tips = fingerTipPositions(hand);
+  var HAND_FINGERS = {
+    left: [FINGER.L_PINKY, FINGER.L_RING, FINGER.L_MIDDLE, FINGER.L_INDEX, FINGER.L_THUMB],
+    right: [FINGER.R_THUMB, FINGER.R_INDEX, FINGER.R_MIDDLE, FINGER.R_RING, FINGER.R_PINKY]
+  };
+  var LEFT_TIPS = [
+    { x: 18, h: 52 },
+    // pinky
+    { x: 38, h: 68 },
+    // ring
+    { x: 58, h: 74 },
+    // middle
+    { x: 78, h: 68 },
+    // index
+    { x: 100, h: 36, thumb: true }
+    // thumb
+  ];
+  var RIGHT_TIPS = LEFT_TIPS.slice().reverse().map((tip) => ({ ...tip, x: 110 - tip.x }));
+  function handFingerRects(hand) {
+    const fingers = HAND_FINGERS[hand];
+    const tips = hand === "right" ? RIGHT_TIPS : LEFT_TIPS;
+    const baseX = 10;
     const palmY = 100;
-    const baseX = hand === "left" ? 10 : 10;
+    return fingers.map((finger, index) => {
+      const tip = tips[index];
+      const width = tip.thumb ? 22 : 16;
+      return {
+        finger,
+        x: baseX + tip.x - width / 2,
+        y: palmY - tip.h,
+        width,
+        height: tip.h
+      };
+    });
+  }
+  function handSvg(hand) {
+    const palmY = 100;
+    const rects = handFingerRects(hand);
     let fingerEls = "";
-    fingers.forEach((fid, i) => {
-      const tip = tips[i];
+    rects.forEach(({ finger: fid, x, y, width: w, height: h }) => {
       const color = FINGER_COLOR[fid];
-      const isActive = activeFinger === fid;
-      const w = tip.thumb ? 22 : 16;
-      const h = tip.h;
-      const x = baseX + tip.x - w / 2;
-      const y = palmY - h;
-      const lift = isActive ? -6 : 0;
-      const opacity = activeFinger && !isActive ? 0.35 : 1;
       fingerEls += `
       <rect
-        class="hfinger ${isActive ? "is-active" : ""}"
+        class="hfinger"
         data-finger="${fid}"
-        x="${x}" y="${y + lift}" width="${w}" height="${h}"
+        x="${x}" y="${y}" width="${w}" height="${h}"
         rx="${w / 2}"
         fill="${color}"
-        opacity="${opacity}"
+        opacity="1"
       />
+      <circle class="hpulse" data-finger="${fid}" cx="${x + w / 2}" cy="${y + 8}" r="6" fill="${color}" opacity="0" />
     `;
-      if (isActive) {
-        fingerEls += `
-        <circle class="hpulse" cx="${x + w / 2}" cy="${y + lift + 8}" r="6" fill="${color}" />
-      `;
-      }
     });
     const label = hand === "left" ? "L" : "R";
     return `
     <svg class="hand-svg" viewBox="0 0 130 130" aria-hidden="true">
       <!-- palm -->
       <rect x="${hand === "left" ? 12 : 18}" y="${palmY - 4}" width="100" height="42" rx="16"
-        fill="var(--surface-3)" stroke="var(--border)" stroke-width="1.5" opacity="${activeFinger ? 1 : 0.55}" />
+        fill="var(--surface-3)" stroke="var(--border)" stroke-width="1.5" opacity="0.55" />
       <!-- wrist -->
       <rect x="${hand === "left" ? 30 : 36}" y="${palmY + 34}" width="64" height="18" rx="8"
         fill="var(--surface-2)" stroke="var(--border)" stroke-width="1" opacity="0.5" />
@@ -3157,20 +3039,34 @@
   }
   function renderHands(container, { nextChar = null, lang = "fa" } = {}) {
     if (!container) return;
-    const finger = nextChar ? fingerForChar(nextChar, lang) : null;
-    const isLeft = finger && finger.startsWith("l-");
-    const isRight = finger && finger.startsWith("r-");
-    const leftActive = isLeft ? finger : null;
-    const rightActive = isRight ? finger : null;
     container.innerHTML = `
-    <div class="hands-diagram" aria-hidden="true">
-      <div class="hand-col ${isLeft ? "is-active-hand" : ""}">${handSvg("left", leftActive)}</div>
-      <div class="hand-col ${isRight ? "is-active-hand" : ""}">${handSvg("right", rightActive)}</div>
+    <div class="hands-diagram" dir="ltr" aria-hidden="true">
+      <div class="hand-col" data-hand="left">${handSvg("left")}</div>
+      <div class="hand-col" data-hand="right">${handSvg("right")}</div>
     </div>
   `;
+    updateHands(container, { nextChar, lang });
   }
   function updateHands(container, { nextChar, lang }) {
-    renderHands(container, { nextChar, lang });
+    const diagram = container?.querySelector(".hands-diagram");
+    if (!diagram) {
+      renderHands(container, { nextChar, lang });
+      return;
+    }
+    const activeFingers = new Set(nextChar ? fingersForChar(nextChar, lang) : []);
+    diagram.querySelectorAll(".hand-col").forEach((col) => {
+      const handPrefix = col.dataset.hand === "left" ? "l-" : "r-";
+      const handActive = [...activeFingers].some((finger) => finger.startsWith(handPrefix));
+      col.classList.toggle("is-active-hand", handActive);
+      col.querySelectorAll(".hfinger").forEach((el) => {
+        const isActive = activeFingers.has(el.dataset.finger);
+        el.classList.toggle("is-active", isActive);
+        el.setAttribute("opacity", handActive && !isActive ? "0.35" : "1");
+      });
+      col.querySelectorAll(".hpulse").forEach((el) => {
+        el.classList.toggle("is-active", activeFingers.has(el.dataset.finger));
+      });
+    });
   }
   function fingerIconSvg(finger) {
     const color = FINGER_COLOR[finger] || "var(--accent)";
@@ -3267,11 +3163,12 @@
       }
     }
   }
-  function handHintHtml(nextChar, lang) {
+  function handHintHtml(nextChar, lang, spaceLabel = null) {
     if (!nextChar) return "";
+    const spaceText = spaceLabel || (lang === "fa" ? "فاصله" : "Space");
     const finger = fingerForChar(nextChar, lang);
     if (!finger) {
-      return `<span class="muted">${nextChar === " " ? "Space" : nextChar}</span>`;
+      return `<span class="muted">${nextChar === " " ? spaceText : nextChar}</span>`;
     }
     const color = FINGER_COLOR[finger];
     const label = FINGER_LABELS[lang]?.[finger] || finger;
@@ -3282,25 +3179,8 @@
     <span class="hand-side">${sideLabel}</span>
     <span class="hand-finger" style="background:${color}">${label}</span>
     ${shift ? `<span class="badge badge-accent">Shift</span>` : ""}
-    <span class="badge badge-accent">${nextChar === " " ? "␣" : nextChar}</span>
+    <span class="badge badge-accent">${nextChar === " " ? spaceText : nextChar}</span>
   `;
-  }
-
-  // js/normalize-text.js
-  var ZERO_WIDTH = /[​-‏﻿ـ]/g;
-  var EXOTIC_SPACES = /[   -   　]/g;
-  var ARABIC_YEH = /[يى]/g;
-  var ARABIC_KAF = /ك/g;
-  function normalizeTypingText(text) {
-    if (!text) return "";
-    let out = String(text);
-    out = out.replace(ZERO_WIDTH, "");
-    out = out.replace(EXOTIC_SPACES, " ");
-    out = out.replace(ARABIC_YEH, "ی");
-    out = out.replace(ARABIC_KAF, "ک");
-    out = out.split("\n").map((line) => line.replace(/ {2,}/g, " ").trim()).join("\n");
-    out = out.replace(/\n{3,}/g, "\n\n");
-    return out.trim();
   }
 
   // js/confetti.js
@@ -3355,21 +3235,56 @@
     requestAnimationFrame(frame);
   }
 
-  // js/ui/session.js
-  var engine = null;
-  var keyHandler = null;
-  function destroySession() {
-    if (engine) {
-      engine.destroy();
-      engine = null;
-    }
-    if (keyHandler) {
-      document.removeEventListener("keydown", keyHandler);
-      keyHandler = null;
-    }
+  // js/normalize-text.js
+  var ZERO_WIDTH = /[\u200b\u200d\u200e\u200f\ufeff\u0640]/g;
+  var EXOTIC_SPACES = /[   -   　]/g;
+  var ARABIC_YEH = /[يى]/g;
+  var ARABIC_KAF = /ك/g;
+  function normalizeTypingText(text) {
+    if (!text) return "";
+    let out = String(text);
+    out = out.replace(ZERO_WIDTH, "");
+    out = out.replace(EXOTIC_SPACES, " ");
+    out = out.replace(ARABIC_YEH, "ی");
+    out = out.replace(ARABIC_KAF, "ک");
+    out = out.split("\n").map((line) => line.replace(/ {2,}/g, " ").trim()).join("\n");
+    out = out.replace(/\n{3,}/g, "\n\n");
+    return out.trim();
   }
-  function renderSession(root, routeName, params) {
-    destroySession();
+
+  // js/features/session/session-config.js
+  function buildLessonText(lesson) {
+    if (lesson.type === "intro") {
+      const chars = lesson.chars || "";
+      return (chars + " " + chars + " " + chars).trim();
+    }
+    if (lesson.type === "chars") {
+      const chars = Array.from(lesson.chars || "");
+      if (!chars.length) return "asdf";
+      const groups = [];
+      for (let g = 0; g < 8; g++) {
+        const shuffled = [...chars].sort(() => Math.random() - 0.5);
+        groups.push(shuffled.join(""));
+      }
+      return groups.join(" ");
+    }
+    if (lesson.type === "words") {
+      const words = lesson.words || [];
+      if (!words.length) return "hello world";
+      const out = [];
+      for (let i = 0; i < 12; i++) {
+        out.push(words[Math.floor(Math.random() * words.length)]);
+      }
+      return out.join(" ");
+    }
+    if (lesson.type === "sentences") {
+      const list = lesson.sentences || [];
+      if (!list.length) return "Practice makes perfect.";
+      return list[Math.floor(Math.random() * list.length)];
+    }
+    return lesson.chars || "asdf";
+  }
+  function resolveSessionConfig(routeName, params) {
     const lang = params[0] === "en" || params[0] === "fa" ? params[0] : state.lang;
     const L = (k) => t(lang, k);
     let text = "";
@@ -3386,12 +3301,8 @@
       mode = "lesson";
       const idxRaw = params[0] === "en" || params[0] === "fa" ? params[1] : params[0];
       lessonIndex = Number(idxRaw || 0);
-      const lessons = getLessons(lang);
-      const lesson = lessons[lessonIndex];
-      if (!lesson) {
-        navigate("curriculum");
-        return;
-      }
+      const lesson = getLessons(lang)[lessonIndex];
+      if (!lesson) return null;
       title = lesson.title;
       desc = lesson.desc || "";
       minWpm = lesson.minWpm || 0;
@@ -3425,6 +3336,585 @@
     const showKb = !isZen && state.settings.showKeyboard !== false;
     const showHands = !isZen && state.settings.showFingerHint !== false && state.settings.showHandsDiagram !== false;
     const showLive = !isZen;
+    return {
+      lang,
+      L,
+      text,
+      title,
+      desc,
+      minWpm,
+      minAccuracy,
+      lessonIndex,
+      mode,
+      timeLimitMs,
+      sessionMode,
+      source,
+      kbLang,
+      contentDir,
+      caseSensitive,
+      isZen,
+      isBoss,
+      showKb,
+      showHands,
+      showLive,
+      soundEnabled: state.settings.soundEnabled,
+      strictMode: state.settings.strictMode !== false,
+      showFingerIcon: state.settings.showFingerIcon !== false
+    };
+  }
+
+  // js/typing-engine.js
+  var TypingEngine = class {
+    /**
+     * @param {object} opts
+     * @param {string} opts.text
+     * @param {'fa'|'en'} opts.lang
+     * @param {boolean} [opts.caseSensitive]
+     * @param {boolean} [opts.soundEnabled]
+     * @param {boolean} [opts.strictMode] — wrong key does not advance
+     * @param {number} [opts.minWpm]
+     * @param {number} [opts.minAccuracy]
+     * @param {number} [opts.timeLimitMs]
+     * @param {(state) => void} [opts.onUpdate]
+     * @param {(result) => void} [opts.onComplete]
+     */
+    constructor(opts) {
+      this.text = opts.text || "";
+      this.chars = Array.from(this.text);
+      this.lang = opts.lang || "en";
+      this.caseSensitive = opts.caseSensitive !== false;
+      this.soundEnabled = opts.soundEnabled !== false;
+      this.strictMode = opts.strictMode === true;
+      this.minWpm = opts.minWpm || 0;
+      this.minAccuracy = opts.minAccuracy || 0;
+      this.timeLimitMs = opts.timeLimitMs || 0;
+      this.onUpdate = opts.onUpdate || (() => {
+      });
+      this.onComplete = opts.onComplete || (() => {
+      });
+      this.status = this.chars.map(() => "pending");
+      this.index = 0;
+      this.correctChars = 0;
+      this.totalTyped = 0;
+      this.incorrectChars = 0;
+      this.correctedErrors = 0;
+      this.rejectedKeys = 0;
+      this.keyStats = {};
+      this.startedAt = null;
+      this.endedAt = null;
+      this.finished = false;
+      this.destroyed = false;
+      this.combo = 0;
+      this.maxCombo = 0;
+      this._timer = null;
+      this._lastEmitSec = null;
+    }
+    get progressRatio() {
+      if (!this.chars.length) return 0;
+      return this.index / this.chars.length;
+    }
+    get remainingMs() {
+      if (!this.timeLimitMs || !this.startedAt) return this.timeLimitMs || 0;
+      return Math.max(0, this.timeLimitMs - (performance.now() - this.startedAt));
+    }
+    get elapsedMs() {
+      if (this.startedAt == null) return 0;
+      const end = this.endedAt != null ? this.endedAt : performance.now();
+      return Math.max(0, end - this.startedAt);
+    }
+    get nextChar() {
+      return this.chars[this.index] || null;
+    }
+    start() {
+      this.startedAt = performance.now();
+      this._skipInvisible();
+      if (this.timeLimitMs > 0) {
+        this._lastEmitSec = Math.ceil(this.remainingMs / 1e3);
+        this._timer = setInterval(() => this._tick(), 250);
+      }
+      this._emit();
+    }
+    abort() {
+      this._stopTimer();
+      if (!this.finished) {
+        this.finished = true;
+        this.endedAt = performance.now();
+        this._emit();
+      }
+    }
+    destroy() {
+      this.destroyed = true;
+      this._stopTimer();
+    }
+    _bumpKey(ch, ok) {
+      if (!ch || ch === " ") return;
+      const k = this.keyStats[ch] || (this.keyStats[ch] = { hits: 0, misses: 0 });
+      if (ok) k.hits += 1;
+      else k.misses += 1;
+    }
+    /** Advance over zero-width target characters (ZWNJ etc.) without user input. */
+    _skipInvisible() {
+      while (this.index < this.chars.length) {
+        const peek = this._norm(this.chars[this.index]);
+        if (peek === "" && this.chars[this.index] !== " ") {
+          this.status[this.index] = "correct";
+          this.index += 1;
+          continue;
+        }
+        break;
+      }
+    }
+    _norm(ch) {
+      if (ch == null) return ch;
+      let out = ch;
+      if (!this.caseSensitive && this.lang === "en") out = out.toLowerCase();
+      const code = out.codePointAt(0);
+      if (code === 8203 || code === 8204 || code === 8205 || code === 8206 || code === 8207 || code === 65279 || code === 1600) return "";
+      if (code === 160 || code === 5760 || code >= 8192 && code <= 8202 || code === 8239 || code === 8287 || code === 12288 || out === "	") return " ";
+      out = out.replace(/ـ/g, "");
+      out = out.replace(/ي/g, "ی").replace(/ى/g, "ی");
+      out = out.replace(/ك/g, "ک");
+      return out;
+    }
+    handleKey(key) {
+      if (this.finished) return { handled: false };
+      if (this.startedAt == null) this.start();
+      if (key === "Escape") {
+        this.abort();
+        return { handled: true, aborted: true };
+      }
+      if (key === "Backspace") {
+        if (this.index <= 0) return { handled: true, noop: true };
+        let target = this.index - 1;
+        while (target > 0) {
+          const ch = this.chars[target];
+          if (this._norm(ch) !== "" || ch === " ") break;
+          target -= 1;
+        }
+        for (let i = target + 1; i < this.index; i += 1) {
+          this.status[i] = "pending";
+        }
+        this.index = target;
+        if (this.status[this.index] === "correct") {
+          this.correctChars = Math.max(0, this.correctChars - 1);
+          this.correctedErrors += 1;
+        } else if (this.status[this.index] === "incorrect") {
+          this.incorrectChars = Math.max(0, this.incorrectChars - 1);
+        }
+        this.totalTyped = Math.max(0, this.totalTyped - 1);
+        this.status[this.index] = "pending";
+        this.combo = 0;
+        this._emit();
+        return { handled: true, backspace: true };
+      }
+      if (key === "Enter") {
+        return this._typeChar("\n");
+      }
+      if (key == null || key.length !== 1) return { handled: false };
+      return this._typeChar(key);
+    }
+    _typeChar(key) {
+      if (this.finished) return { handled: false };
+      if (this.startedAt == null) this.start();
+      if (this.index >= this.chars.length) return { handled: true, done: true };
+      this._skipInvisible();
+      if (this.index >= this.chars.length) {
+        this._finish();
+        return { handled: true, ok: true, completed: true };
+      }
+      const expected = this._norm(this.chars[this.index]);
+      const actual = this._norm(key);
+      const ok = expected === actual || expected === " " && actual === " ";
+      if (this.strictMode && !ok) {
+        this.rejectedKeys += 1;
+        this.incorrectChars += 1;
+        this.combo = 0;
+        this._bumpKey(expected, false);
+        if (this.soundEnabled) playKeyWrong();
+        this._emit({ rejected: true, expected: this.chars[this.index] });
+        return { handled: true, ok: false, rejected: true };
+      }
+      this.totalTyped += 1;
+      if (ok) {
+        this.status[this.index] = "correct";
+        this.correctChars += 1;
+        this.combo += 1;
+        if (this.combo > this.maxCombo) this.maxCombo = this.combo;
+        this._bumpKey(expected, true);
+        if (this.soundEnabled) playKeyCorrect();
+      } else {
+        this.status[this.index] = "incorrect";
+        this.incorrectChars += 1;
+        this.combo = 0;
+        this._bumpKey(expected, false);
+        if (this.soundEnabled) playKeyWrong();
+      }
+      this.index += 1;
+      this._skipInvisible();
+      if (this.index >= this.chars.length) {
+        this._finish();
+        return { handled: true, ok, completed: true };
+      }
+      this._emit();
+      return { handled: true, ok };
+    }
+    _tick() {
+      if (this.finished || this.destroyed) return;
+      const remaining = this.remainingMs;
+      if (this.timeLimitMs > 0 && remaining <= 0) {
+        this._finish(true);
+        return;
+      }
+      const sec = Math.ceil(remaining / 1e3);
+      if (sec !== this._lastEmitSec) {
+        this._lastEmitSec = sec;
+        this._emit();
+      }
+    }
+    _stopTimer() {
+      if (this._timer != null) {
+        clearInterval(this._timer);
+        this._timer = null;
+      }
+    }
+    _buildResult(timedOut = false) {
+      const attempts = this.totalTyped + this.rejectedKeys;
+      const metrics = computeMetrics({
+        correctChars: this.correctChars,
+        totalTyped: Math.max(attempts, this.totalTyped),
+        incorrectChars: this.incorrectChars,
+        durationMs: this.elapsedMs,
+        correctedErrors: this.correctedErrors
+      });
+      const stars = starsFor({
+        wpm: metrics.wpm,
+        accuracy: metrics.accuracy,
+        minWpm: this.minWpm,
+        minAccuracy: this.minAccuracy
+      });
+      const completed = this.progressRatio >= 0.999;
+      let passed;
+      if (this.timeLimitMs > 0) {
+        const minProgress = this.strictMode ? 0.4 : 0.25;
+        const minAcc = Math.max(this.minAccuracy, 85);
+        passed = this.progressRatio >= minProgress && metrics.accuracy >= minAcc && metrics.wpm >= this.minWpm && this.correctChars > 0;
+      } else {
+        passed = completed && passedStage({
+          wpm: metrics.wpm,
+          accuracy: metrics.accuracy,
+          minWpm: this.minWpm,
+          minAccuracy: this.minAccuracy
+        });
+      }
+      const errorChars = Object.entries(this.keyStats).filter(([, v]) => v.misses > 0).sort((a, b) => b[1].misses - a[1].misses).slice(0, 8).map(([ch, v]) => ({ ch, misses: v.misses, hits: v.hits }));
+      return {
+        ...metrics,
+        stars: passed ? stars : 0,
+        passed,
+        timedOut,
+        completed,
+        progress: Math.round(this.progressRatio * 1e3) / 10,
+        lang: this.lang,
+        textLength: this.chars.length,
+        rejectedKeys: this.rejectedKeys,
+        keyStats: this.keyStats,
+        errorChars,
+        maxCombo: this.maxCombo,
+        combo: this.combo
+      };
+    }
+    /** Public snapshot used by the session controller/view. */
+    getResult(timedOut = false) {
+      return this._buildResult(timedOut);
+    }
+    _finish(timedOut = false) {
+      this._stopTimer();
+      this.finished = true;
+      this.endedAt = performance.now();
+      const result = this._buildResult(timedOut);
+      if (this.soundEnabled && result.passed) playStageComplete();
+      this._emit();
+      this.onComplete(result);
+    }
+    _emit(extra = null) {
+      if (this.destroyed) return;
+      const result = this._buildResult(false);
+      this.onUpdate({
+        index: this.index,
+        status: this.status,
+        chars: this.chars,
+        remainingMs: this.remainingMs,
+        progress: this.progressRatio,
+        result,
+        finished: this.finished,
+        nextChar: this.nextChar,
+        combo: this.combo,
+        maxCombo: this.maxCombo,
+        ...extra || {}
+      });
+    }
+  };
+
+  // js/features/session/session-controller.js
+  var SessionController = class {
+    constructor(config, handlers = {}) {
+      this.config = config;
+      this.finished = false;
+      this.engine = new TypingEngine({
+        text: config.text,
+        lang: config.kbLang,
+        caseSensitive: config.caseSensitive,
+        soundEnabled: config.soundEnabled,
+        strictMode: config.strictMode,
+        minWpm: config.minWpm,
+        minAccuracy: config.minAccuracy,
+        timeLimitMs: config.timeLimitMs,
+        onUpdate: (update) => {
+          if (handlers.onUpdate) handlers.onUpdate(update);
+        },
+        onComplete: (result) => {
+          this.finished = true;
+          if (handlers.onComplete) handlers.onComplete(result);
+        }
+      });
+    }
+    get chars() {
+      return this.engine.chars;
+    }
+    get status() {
+      return this.engine.status;
+    }
+    get nextChar() {
+      return this.engine.nextChar;
+    }
+    start() {
+      this.engine.start();
+    }
+    handleKey(key) {
+      return this.engine.handleKey(key);
+    }
+    getResult() {
+      return this.engine.getResult();
+    }
+    destroy() {
+      this.engine.destroy();
+    }
+  };
+
+  // js/features/session/session-persistence.js
+  function persistSessionResult({ lang, mode, lessonIndex, result }) {
+    const isLesson = mode === "lesson";
+    if (isLesson && result.passed) {
+      saveLessonResult(lang, lessonIndex, result);
+    }
+    if (result.keyStats) recordKeyStats(result.keyStats);
+    const prevBest = state.history.filter((h) => h.lang === lang).reduce((m, h) => Math.max(m, h.wpm || 0), 0);
+    const isPb = result.wpm > prevBest && result.wpm > 0;
+    const newAchievements = appendSessionRecord({
+      ts: Date.now(),
+      lang,
+      mode: isLesson ? "lesson" : mode,
+      lessonId: isLesson ? getLessons(lang)[lessonIndex]?.id : null,
+      wpm: result.wpm,
+      cpm: result.cpm,
+      accuracy: result.accuracy,
+      score: result.score,
+      stars: result.stars,
+      durationMs: result.durationMs,
+      totalErrors: result.totalErrors,
+      correctedErrors: result.correctedErrors,
+      passed: result.passed,
+      maxCombo: result.maxCombo || 0
+    }) || [];
+    const xpGain = computeSessionXp(result, result.maxCombo || 0);
+    const newXp = addXp(xpGain);
+    return {
+      isPb,
+      newAchievements,
+      xpGain,
+      level: levelFromXp(newXp)
+    };
+  }
+
+  // js/ui/states.js
+  var ICON_HOME = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>`;
+  var ICON_RETRY = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.8-6.5"/><path d="M3 4.5V10h5.5"/></svg>`;
+  function esc(value) {
+    return String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+  }
+  function keycap(label, { className = "", tone = "", rz = "", delay = "", style = "" } = {}) {
+    const vars = [
+      tone ? `--tone:${tone};` : "",
+      rz ? `--rz:${rz};` : "",
+      delay ? `--delay:${delay};` : "",
+      style
+    ].join("");
+    return `<span class="k3d ${className}"${vars ? ` style="${vars}"` : ""} aria-hidden="true">
+    <span class="k3d__side k3d__side--back"></span>
+    <span class="k3d__side k3d__side--left"></span>
+    <span class="k3d__side k3d__side--right"></span>
+    <span class="k3d__side k3d__side--front"></span>
+    <span class="k3d__top">${esc(label)}</span>
+  </span>`;
+  }
+  function cube() {
+    return `<span class="st-cube" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>`;
+  }
+  function notFoundSceneHtml() {
+    return `
+    <div class="st-scene st-scene--404" aria-hidden="true">
+      <span class="st-orbit-ring"></span>
+      <span class="st-orbit-ring st-orbit-ring--b"></span>
+      <div class="st-tilt">
+        <div class="st-digits">
+          <span class="st-digit">4</span>
+          <span class="st-digit st-digit--mid">0</span>
+          <span class="st-digit">4</span>
+        </div>
+        <span class="st-404-orb st-404-orb--a" style="--rz:12deg;--delay:-0.6s">${keycap("?")}</span>
+        <span class="st-404-orb st-404-orb--b" style="--rz:-10deg;--delay:-2.2s">${keycap("T")}</span>
+        <span class="st-404-orb st-404-orb--c" style="--rz:8deg;--delay:-3.4s">${keycap("Y")}</span>
+      </div>
+      <span class="st-floor-shadow"></span>
+    </div>`;
+  }
+  function errorSceneHtml() {
+    return `
+    <div class="st-scene st-scene--error" aria-hidden="true">
+      <div class="st-err-rings"><i></i><i></i></div>
+      <div class="st-tilt">
+        <div class="st-err-body">
+          ${keycap("!", { className: "st-err-main", tone: "var(--err)" })}
+          <span class="st-err-bit st-err-bit--a" style="--delay:-0.4s">${cube()}</span>
+          <span class="st-err-bit st-err-bit--b" style="--delay:-1.8s">${cube()}</span>
+          <span class="st-err-bit st-err-bit--c" style="--delay:-3s">${cube()}</span>
+          <span class="st-err-bit st-err-bit--d" style="--delay:-2.3s">${cube()}</span>
+        </div>
+      </div>
+      <span class="st-floor-shadow"></span>
+    </div>`;
+  }
+  function bindTilt(root) {
+    root.querySelectorAll(".st-scene").forEach((scene) => {
+      scene.addEventListener("pointermove", (event) => {
+        if (event.pointerType && event.pointerType !== "mouse") return;
+        const rect = scene.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        scene.style.setProperty("--mx", (x * 2).toFixed(3));
+        scene.style.setProperty("--my", (y * 2).toFixed(3));
+      });
+      scene.addEventListener("pointerleave", () => {
+        scene.style.setProperty("--mx", "0");
+        scene.style.setProperty("--my", "0");
+      });
+    });
+  }
+  function renderNotFound(root, { kind = "page" } = {}) {
+    const lang = state.lang;
+    const L = (key) => t(lang, key);
+    const isLesson = kind === "lesson";
+    const primaryHref = isLesson ? "#/curriculum" : "#/home";
+    const primaryLabel = isLesson ? L("curriculum") : L("goHome");
+    const secondaryHref = isLesson ? "#/home" : "#/curriculum";
+    const secondaryLabel = isLesson ? L("goHome") : L("curriculum");
+    root.innerHTML = `
+    <section class="st-page" aria-labelledby="st-title">
+      <div class="st-card">
+        <div class="st-visual">${notFoundSceneHtml()}</div>
+        <div class="st-copy">
+          <span class="st-eyebrow">${esc(L("notFoundEyebrow"))}</span>
+          <h1 class="st-title" id="st-title">${esc(isLesson ? L("lessonNotFound") : L("pageNotFound"))}</h1>
+          <p class="st-text">${esc(isLesson ? L("lessonNotFoundBody") : L("pageNotFoundBody"))}</p>
+          <div class="st-actions">
+            <a class="st-btn st-btn--primary" href="${primaryHref}">${ICON_HOME}<span>${esc(primaryLabel)}</span></a>
+            <a class="st-btn st-btn--ghost" href="${secondaryHref}"><span>${esc(secondaryLabel)}</span></a>
+          </div>
+        </div>
+      </div>
+    </section>`;
+    document.title = `${isLesson ? L("lessonNotFound") : L("pageNotFound")} · ${L("appName")}`;
+    bindTilt(root);
+  }
+  function errorDetail(error) {
+    if (!error) return "";
+    if (typeof error === "string") return error.slice(0, 140);
+    if (typeof error === "object") {
+      if (typeof error.digest === "string" && error.digest) return `digest: ${error.digest}`.slice(0, 140);
+      if (typeof error.message === "string" && error.message) return error.message.slice(0, 140);
+    }
+    return "";
+  }
+  function renderError(root, { error, retry } = {}) {
+    const lang = state.lang;
+    const L = (key) => t(lang, key);
+    const detail = errorDetail(error);
+    root.innerHTML = `
+    <section class="st-page" role="alert" aria-labelledby="st-title">
+      <div class="st-card" data-tone="err">
+        <div class="st-visual">${errorSceneHtml()}</div>
+        <div class="st-copy">
+          <span class="st-eyebrow">${esc(L("errorEyebrow"))}</span>
+          <h1 class="st-title" id="st-title">${esc(L("errorTitle"))}</h1>
+          <p class="st-text">${esc(L("errorBody"))}</p>
+          ${detail ? `<div class="st-meta"><code dir="ltr">${esc(detail)}</code></div>` : ""}
+          <div class="st-actions">
+            <button type="button" class="st-btn st-btn--primary" data-st-retry>${ICON_RETRY}<span>${esc(L("tryAgain"))}</span></button>
+            <button type="button" class="st-btn st-btn--ghost" data-st-home>${ICON_HOME}<span>${esc(L("goHome"))}</span></button>
+          </div>
+        </div>
+      </div>
+    </section>`;
+    document.title = `${L("errorTitle")} · ${L("appName")}`;
+    bindTilt(root);
+    root.querySelector("[data-st-retry]")?.addEventListener("click", () => {
+      if (typeof retry === "function") retry();
+      else window.location.reload();
+    });
+    root.querySelector("[data-st-home]")?.addEventListener("click", () => navigate("home"));
+  }
+
+  // js/ui/session.js
+  var controller = null;
+  var keyHandler = null;
+  function destroySession() {
+    if (controller) {
+      controller.destroy();
+      controller = null;
+    }
+    if (keyHandler) {
+      document.removeEventListener("keydown", keyHandler);
+      keyHandler = null;
+    }
+  }
+  function renderSession(root, routeName, params) {
+    destroySession();
+    const config = resolveSessionConfig(routeName, params);
+    if (!config) {
+      if (routeName === "lesson") renderNotFound(root, { kind: "lesson" });
+      else navigate("practice");
+      return;
+    }
+    const {
+      lang,
+      L,
+      title,
+      desc,
+      lessonIndex,
+      mode,
+      timeLimitMs,
+      sessionMode,
+      kbLang,
+      contentDir,
+      isZen,
+      isBoss,
+      showKb,
+      showHands,
+      showLive,
+      showFingerIcon
+    } = config;
+    const isLesson = mode === "lesson";
     root.innerHTML = `
     <div class="page page-session fade-in ${isZen ? "is-zen" : ""} ${isBoss ? "is-boss" : ""}"
          data-lang="${kbLang}" dir="${contentDir}">
@@ -3442,7 +3932,7 @@
           <div class="live-stat"><span class="live-label">${L("accuracy")}</span><span class="live-value" data-m="acc">100%</span></div>
           <div class="live-stat"><span class="live-label">${L("time")}</span><span class="live-value" data-m="time">0:00</span></div>
           <div class="live-stat"><span class="live-label">${L("errors")}</span><span class="live-value" data-m="err">0</span></div>
-          <div class="live-stat combo-stat"><span class="live-label">Combo</span><span class="live-value" data-m="combo">0</span></div>
+          <div class="live-stat combo-stat"><span class="live-label">${L("combo")}</span><span class="live-value" data-m="combo">0</span></div>
         </div>` : ""}
       </header>
 
@@ -3454,6 +3944,9 @@
         <div class="char-stream" id="char-stream" dir="${contentDir}"></div>
         <div class="typing-hint" id="typing-hint">${L("startTyping")}</div>
         <div class="combo-pop" id="combo-pop" hidden></div>
+        <input id="mobile-input" class="mobile-typing-input" type="text"
+               autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+               enterkeyhint="done" aria-hidden="true" tabindex="-1" />
       </div>
 
       ${showHands ? `<div class="hand-hint" id="hand-hint" aria-live="polite"></div>` : ""}
@@ -3485,42 +3978,77 @@
     const sparkCanvas = root.querySelector("#spark-canvas");
     const bossFill = root.querySelector("#boss-fill");
     const bossTime = root.querySelector("#boss-time");
+    const mobileInput = root.querySelector("#mobile-input");
+    const isTouch = window.matchMedia?.("(pointer: coarse)")?.matches ?? false;
     if (showKb && kbEl) {
       renderKeyboard(kbEl, {
         lang: kbLang,
-        nextChar: text[0] || null,
-        showFingerIcon: state.settings.showFingerIcon !== false
+        nextChar: config.text[0] || null,
+        showFingerIcon
       });
     }
-    if (showHands && handsSlot) renderHands(handsSlot, { nextChar: text[0] || null, lang: kbLang });
-    if (text[0] && handEl) handEl.innerHTML = handHintHtml(text[0], kbLang);
+    if (showHands && handsSlot) renderHands(handsSlot, { nextChar: config.text[0] || null, lang: kbLang });
+    if (config.text[0] && handEl) handEl.innerHTML = handHintHtml(config.text[0], kbLang, L("space"));
+    const spans = [];
+    let lastStatus = [];
+    let lastIndex = 0;
+    let lastLineTop = -1;
+    let lastNextChar = null;
+    let lastSparkAt = -1;
+    let lastComboPop = 0;
     const wpmSamples = [];
-    function paintStream(chars, status, index) {
+    function mountStream(chars, status, index) {
       const frag = document.createDocumentFragment();
       chars.forEach((ch, i) => {
         const span = document.createElement("span");
         span.className = "ch";
-        if (status[i] === "correct") span.classList.add("is-correct");
-        else if (status[i] === "incorrect") span.classList.add("is-wrong");
-        else if (i === index) span.classList.add("is-current");
         if (ch === "\n") {
           span.textContent = "↵";
           span.dataset.nl = "1";
           span.classList.add("is-nl");
         } else if (ch === " ") {
-          span.textContent = "␣";
+          span.textContent = " ";
           span.dataset.space = "1";
         } else {
           span.textContent = ch;
         }
+        if (status[i] === "correct") span.classList.add("is-correct");
+        else if (status[i] === "incorrect") span.classList.add("is-wrong");
+        if (i === index) span.classList.add("is-current");
         frag.appendChild(span);
+        spans.push(span);
       });
-      streamEl.innerHTML = "";
       streamEl.appendChild(frag);
-      const cur = streamEl.querySelector(".is-current");
-      if (cur) cur.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+      lastStatus = status.slice();
+      lastIndex = index;
+      lastLineTop = spans[index]?.offsetTop ?? -1;
     }
-    function paintLive(result, combo2 = 0) {
+    function updateStream(status, index) {
+      if (spans.length !== status.length) return;
+      for (let i = 0; i < status.length; i++) {
+        if (status[i] === lastStatus[i]) continue;
+        const span = spans[i];
+        span.classList.toggle("is-correct", status[i] === "correct");
+        span.classList.toggle("is-wrong", status[i] === "incorrect");
+        lastStatus[i] = status[i];
+      }
+      if (index !== lastIndex) {
+        spans[lastIndex]?.classList.remove("is-current");
+        spans[index]?.classList.add("is-current");
+        lastIndex = index;
+      }
+      const cur = spans[index];
+      if (!cur) return;
+      if (cur.offsetTop !== lastLineTop) {
+        lastLineTop = cur.offsetTop;
+        const rect = cur.getBoundingClientRect();
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        if (rect.top < 90 || rect.bottom > vh - 90) {
+          cur.scrollIntoView({ block: "center", behavior: "auto" });
+        }
+      }
+    }
+    function paintLive(result) {
       if (!liveEl) return;
       const set = (k, v) => {
         const el = liveEl.querySelector(`[data-m="${k}"]`);
@@ -3530,11 +4058,9 @@
       set("acc", `${result.accuracy}%`);
       set("time", formatDuration(result.durationMs));
       set("err", result.totalErrors);
+      set("combo", result.combo || 0);
       const comboEl = liveEl.querySelector('[data-m="combo"]');
-      if (comboEl) {
-        comboEl.textContent = combo2;
-        comboEl.parentElement.classList.toggle("is-hot", combo2 >= 10);
-      }
+      comboEl?.parentElement.classList.toggle("is-hot", (result.combo || 0) >= 10);
     }
     function paintSpark(wpm) {
       if (!sparkCanvas) return;
@@ -3555,8 +4081,10 @@
       ctx2.strokeStyle = accent;
       ctx2.lineWidth = 1.5;
       ctx2.beginPath();
+      const rtl = contentDir === "rtl";
       wpmSamples.forEach((v, i) => {
-        const x = w * i / Math.max(wpmSamples.length - 1, 1);
+        const ratio = i / Math.max(wpmSamples.length - 1, 1);
+        const x = rtl ? w - w * ratio : w * ratio;
         const y = h - v / max * (h - 6) - 3;
         if (i === 0) ctx2.moveTo(x, y);
         else ctx2.lineTo(x, y);
@@ -3568,17 +4096,13 @@
       const pct = Math.max(0, Math.min(100, remainingMs / Math.max(totalMs, 1) * 100));
       bossFill.style.width = `${pct}%`;
       bossFill.classList.toggle("is-low", pct < 25);
-      if (bossTime) {
-        bossTime.textContent = formatDuration(remainingMs);
-      }
+      if (bossTime) bossTime.textContent = formatDuration(remainingMs);
     }
     function flashReject() {
       areaEl.classList.remove("is-reject");
       void areaEl.offsetWidth;
       areaEl.classList.add("is-reject");
     }
-    let combo = 0;
-    let maxCombo = 0;
     function showComboPop(n) {
       if (!comboPop || n < 5) return;
       comboPop.hidden = false;
@@ -3586,185 +4110,165 @@
       comboPop.classList.remove("is-show");
       void comboPop.offsetWidth;
       comboPop.classList.add("is-show");
-      setTimeout(() => {
+      window.setTimeout(() => {
         comboPop.hidden = true;
       }, 600);
     }
-    engine = new TypingEngine({
-      text,
-      lang: kbLang,
-      caseSensitive,
-      soundEnabled: state.settings.soundEnabled,
-      strictMode: state.settings.strictMode !== false,
-      minWpm,
-      minAccuracy,
-      timeLimitMs,
-      onUpdate(u) {
-        paintStream(u.chars, u.status, u.index);
-        paintLive(u.result, combo);
-        barEl.style.width = `${Math.round(u.progress * 100)}%`;
-        if (showKb && kbEl) {
-          updateNextKey(kbEl, {
-            lang: kbLang,
-            nextChar: u.nextChar,
-            showFingerIcon: state.settings.showFingerIcon !== false
-          });
-        }
-        if (showHands && handsSlot) updateHands(handsSlot, { nextChar: u.nextChar, lang: kbLang });
-        if (u.nextChar && handEl) handEl.innerHTML = handHintHtml(u.nextChar, kbLang);
-        if (u.index > 0) hintEl.hidden = true;
-        if (u.rejected) flashReject();
+    function syncGuides(nextChar) {
+      if (nextChar === lastNextChar) return;
+      lastNextChar = nextChar;
+      if (showKb && kbEl) {
+        updateNextKey(kbEl, { lang: kbLang, nextChar, showFingerIcon });
+      }
+      if (showHands && handsSlot) updateHands(handsSlot, { nextChar, lang: kbLang });
+      if (nextChar && handEl) handEl.innerHTML = handHintHtml(nextChar, kbLang, L("space"));
+    }
+    function onUpdate(u) {
+      updateStream(u.status, u.index);
+      paintLive(u.result);
+      if (barEl) barEl.style.width = `${Math.round(u.progress * 100)}%`;
+      syncGuides(u.nextChar);
+      if (u.index > 0 && hintEl) hintEl.hidden = true;
+      if (u.rejected) flashReject();
+      if (showLive && u.result.durationMs - lastSparkAt >= 1e3) {
+        lastSparkAt = u.result.durationMs;
         paintSpark(u.result.wpm);
-        if (isBoss) paintBoss(u.remainingMs, timeLimitMs);
-      },
+      }
+      if (isBoss) paintBoss(u.remainingMs, timeLimitMs);
+      const combo = u.result.combo || 0;
+      if (combo < 10) lastComboPop = 0;
+      if (combo >= 10 && combo % 10 === 0 && combo !== lastComboPop) {
+        lastComboPop = combo;
+        showComboPop(combo);
+      }
+    }
+    controller = new SessionController(config, {
+      onUpdate,
       onComplete(result) {
-        result._maxCombo = maxCombo;
         showResult(result);
       }
     });
-    paintStream(engine.chars, engine.status, 0);
-    paintLive(engine._buildResult(false), 0);
+    mountStream(controller.chars, controller.status, 0);
+    paintLive(controller.getResult());
     if (isBoss) paintBoss(timeLimitMs, timeLimitMs);
     keyHandler = (e) => {
-      if (resultEl.hidden === false) {
+      if (!resultEl.hidden) {
         if (e.key === "r" || e.key === "R") {
           e.preventDefault();
           renderSession(root, routeName, params);
-        }
-        if (e.key === "Escape") {
+        } else if (e.key === "Escape") {
           e.preventDefault();
-          navigate(mode === "lesson" ? "curriculum" : "practice");
+          navigate(isLesson ? "curriculum" : "practice");
         }
         return;
       }
       if (e.key === "Escape") {
         e.preventDefault();
         destroySession();
-        navigate(mode === "lesson" ? "curriculum" : "practice");
+        navigate(isLesson ? "curriculum" : "practice");
         return;
       }
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.key === "Tab") return;
-      const isSpace = e.key === " " || e.code === "Space";
-      if (isSpace) {
-        e.preventDefault();
-        if (!engine) return;
-        const res = engine.handleKey(" ");
-        if (res.handled && !res.backspace && !res.aborted) {
-          if (res.ok) {
-            combo += 1;
-            if (combo > maxCombo) maxCombo = combo;
-          } else {
-            combo = 0;
-          }
-          if (engine) paintLive(engine._buildResult(false), combo);
+      if (e.metaKey || e.ctrlKey || e.altKey || e.key === "Tab") return;
+      if (e.target === mobileInput) {
+        if (e.key === "Backspace") {
+          e.preventDefault();
+          controller?.handleKey("Backspace");
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          controller?.handleKey("Enter");
         }
         return;
       }
-      if (e.key === "Enter") {
-        e.preventDefault();
-        if (!engine) return;
-        const res = engine.handleKey("Enter");
-        if (res.handled && !res.backspace && !res.aborted) {
-          if (res.ok) {
-            combo += 1;
-            if (combo > maxCombo) maxCombo = combo;
-          } else {
-            combo = 0;
-          }
-          if (engine) paintLive(engine._buildResult(false), combo);
-        }
-        return;
-      }
-      if (e.key === "Backspace" || e.key.length === 1) {
-        e.preventDefault();
-        if (!engine) return;
-        const res = engine.handleKey(e.key);
-        if (res.handled && !res.backspace && !res.aborted) {
-          if (res.ok) {
-            combo += 1;
-            if (combo > maxCombo) maxCombo = combo;
-            if (combo % 10 === 0) showComboPop(combo);
-          } else {
-            combo = 0;
-          }
-          if (engine) paintLive(engine._buildResult(false), combo);
-        }
-      }
+      const key = e.key === "Enter" ? "Enter" : e.key === "Backspace" ? "Backspace" : e.key === " " || e.code === "Space" ? " " : e.key;
+      if (key !== "Enter" && key !== "Backspace" && key.length !== 1) return;
+      e.preventDefault();
+      controller?.handleKey(key);
     };
     document.addEventListener("keydown", keyHandler);
-    areaEl.addEventListener("click", () => areaEl.focus());
-    areaEl.focus();
+    function focusInput() {
+      if (isTouch && mobileInput) {
+        mobileInput.focus({ preventScroll: true });
+      } else {
+        areaEl.focus({ preventScroll: true });
+      }
+    }
+    areaEl.addEventListener("click", focusInput);
+    areaEl.addEventListener("pointerdown", (e) => {
+      if (!isTouch) return;
+      e.preventDefault();
+      focusInput();
+    });
+    let composing = false;
+    function flushMobileInput() {
+      if (!mobileInput) return;
+      const value = mobileInput.value;
+      if (!value) return;
+      mobileInput.value = "";
+      for (const ch of Array.from(value)) {
+        if (ch === "\n") controller?.handleKey("Enter");
+        else controller?.handleKey(ch);
+      }
+    }
+    mobileInput?.addEventListener("compositionstart", () => {
+      composing = true;
+    });
+    mobileInput?.addEventListener("compositionend", () => {
+      composing = false;
+      flushMobileInput();
+    });
+    mobileInput?.addEventListener("input", () => {
+      if (!composing) flushMobileInput();
+    });
+    if (isTouch && hintEl) hintEl.textContent = L("tapToType");
+    focusInput();
     root.querySelector("[data-exit]")?.addEventListener("click", () => {
       destroySession();
-      navigate(mode === "lesson" ? "curriculum" : "practice");
+      navigate(isLesson ? "curriculum" : "practice");
     });
     function showResult(result) {
-      destroySession();
+      if (!resultEl.hidden) return;
       resultEl.hidden = false;
-      const passed = result.passed;
-      const isLesson = mode === "lesson";
-      const mx = result._maxCombo || maxCombo || 0;
-      if (isLesson && passed) {
-        saveLessonResult(lang, lessonIndex, result);
-      }
-      if (result.keyStats) recordKeyStats(result.keyStats);
-      const prevBest = state.history.filter((h) => h.lang === lang).reduce((m, h) => Math.max(m, h.wpm || 0), 0);
-      const isPb = result.wpm > prevBest && result.wpm > 0;
-      const newAchievements = appendSessionRecord({
-        ts: Date.now(),
+      const persisted = persistSessionResult({
         lang,
-        mode: mode === "lesson" ? "lesson" : sessionMode,
-        lessonId: isLesson ? getLessons(lang)[lessonIndex]?.id : null,
-        wpm: result.wpm,
-        cpm: result.cpm,
-        accuracy: result.accuracy,
-        score: result.score,
-        stars: result.stars,
-        durationMs: result.durationMs,
-        totalErrors: result.totalErrors,
-        correctedErrors: result.correctedErrors,
-        passed: result.passed,
-        maxCombo: mx
-      }) || [];
-      const xpGain = computeSessionXp(result, mx);
-      const prevXp = Number(localStorage.getItem("ttt.xp.v1") || 0);
-      const newXp = prevXp + xpGain;
-      localStorage.setItem("ttt.xp.v1", String(newXp));
-      const lvl = levelFromXp(newXp);
-      if (passed) {
+        mode: isLesson ? "lesson" : sessionMode,
+        lessonIndex,
+        result
+      });
+      controller?.destroy();
+      controller = null;
+      if (result.passed) {
         const canvas = root.querySelector("#confetti-canvas");
         burstConfetti(canvas, { count: result.stars >= 3 ? 120 : 70 });
       }
-      const L2 = (k) => t(lang, k);
+      const mx = result.maxCombo || 0;
       const errKeys = (result.errorChars || []).slice(0, 6);
-      const achHtml = (newAchievements || []).map((id) => {
+      const achHtml = (persisted.newAchievements || []).map((id) => {
         const a = ACHIEVEMENTS.find((x) => x.id === id);
         if (!a) return "";
         return `<div class="ach-toast"><span class="ach-icon">${a.icon}</span><div><strong>${achievementLabel(a, lang)}</strong><span>${achievementDesc(a, lang)}</span></div></div>`;
       }).join("");
       resultEl.innerHTML = `
-      <div class="result-inner ${passed ? "is-pass" : "is-fail"}">
-        <div class="result-badge">${passed ? L2("pass") : L2("fail")}</div>
-        <h2 class="result-title">${L2("sessionDone")}</h2>
-        ${isPb ? `<div class="pb-banner">🏆 ${lang === "fa" ? "رکورد جدید سرعت!" : "New speed record!"}</div>` : ""}
+      <div class="result-inner ${result.passed ? "is-pass" : "is-fail"}">
+        <div class="result-badge">${result.passed ? L("pass") : L("fail")}</div>
+        <h2 class="result-title">${L("sessionDone")}</h2>
+        ${persisted.isPb ? `<div class="pb-banner">🏆 ${lang === "fa" ? "رکورد جدید سرعت!" : "New speed record!"}</div>` : ""}
         ${result.stars ? `<div class="result-stars">${"★".repeat(result.stars)}${"☆".repeat(3 - result.stars)}</div>` : ""}
 
         <div class="xp-line">
-          <span class="xp-badge">+${xpGain} XP</span>
-          <span class="xp-level">Lv ${lvl.level} · ${titleForLevel(lvl.level, lang)}</span>
-          <div class="xp-bar"><i style="width:${Math.round(lvl.progress * 100)}%"></i></div>
+          <span class="xp-badge">+${persisted.xpGain} XP</span>
+          <span class="xp-level">Lv ${persisted.level.level} · ${titleForLevel(persisted.level.level, lang)}</span>
+          <div class="xp-bar"><i style="width:${Math.round(persisted.level.progress * 100)}%"></i></div>
         </div>
 
         <div class="result-grid">
-          <div class="result-cell is-hero"><span>${L2("wpm")}</span><strong>${result.wpm}</strong></div>
-          <div class="result-cell"><span>${L2("accuracy")}</span><strong>${result.accuracy}%</strong></div>
-          <div class="result-cell"><span>Combo</span><strong>×${mx}</strong></div>
-          <div class="result-cell"><span>${L2("cpm")}</span><strong>${result.cpm}</strong></div>
-          <div class="result-cell"><span>${L2("time")}</span><strong>${formatDuration(result.durationMs)}</strong></div>
-          <div class="result-cell"><span>${L2("corrected")}</span><strong>${result.correctedErrors}</strong></div>
-          <div class="result-cell"><span>${L2("remaining")}</span><strong>${result.incorrectChars}</strong></div>
-          <div class="result-cell"><span>${L2("score")}</span><strong>${result.score}</strong></div>
+          <div class="result-cell is-hero"><span>${L("wpm")}</span><strong>${result.wpm}</strong></div>
+          <div class="result-cell"><span>${L("accuracy")}</span><strong>${result.accuracy}%</strong></div>
+          <div class="result-cell"><span>${L("combo")}</span><strong>×${mx}</strong></div>
+          <div class="result-cell"><span>${L("cpm")}</span><strong>${result.cpm}</strong></div>
+          <div class="result-cell"><span>${L("time")}</span><strong>${formatDuration(result.durationMs)}</strong></div>
+          <div class="result-cell"><span>${L("corrected")}</span><strong>${result.correctedErrors}</strong></div>
+          <div class="result-cell"><span>${L("remaining")}</span><strong>${result.incorrectChars}</strong></div>
+          <div class="result-cell"><span>${L("score")}</span><strong>${result.score}</strong></div>
         </div>
 
         ${errKeys.length ? `
@@ -3775,9 +4279,9 @@
         ${achHtml ? `<div class="ach-list">${achHtml}</div>` : ""}
 
         <div class="result-actions">
-          <button type="button" class="btn btn-primary" data-again>${L2("practiceAgain")} <kbd>R</kbd></button>
-          ${isLesson && passed ? `<button type="button" class="btn btn-accent" data-next>${L2("goToNext")}</button>` : ""}
-          <button type="button" class="btn btn-ghost" data-exit2>${isLesson ? L2("curriculum") : L2("practice")}</button>
+          <button type="button" class="btn btn-primary" data-again>${L("practiceAgain")} <kbd>R</kbd></button>
+          ${isLesson && result.passed ? `<button type="button" class="btn btn-accent" data-next>${L("goToNext")}</button>` : ""}
+          <button type="button" class="btn btn-ghost" data-exit2>${isLesson ? L("curriculum") : L("practice")}</button>
         </div>
       </div>
     `;
@@ -3795,37 +4299,6 @@
       });
       resultEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
-  }
-  function buildLessonText(lesson) {
-    if (lesson.type === "intro") {
-      const chars = lesson.chars || "";
-      return (chars + " " + chars + " " + chars).trim();
-    }
-    if (lesson.type === "chars") {
-      const chars = Array.from(lesson.chars || "");
-      if (!chars.length) return "asdf";
-      const groups = [];
-      for (let g = 0; g < 8; g++) {
-        const shuffled = [...chars].sort(() => Math.random() - 0.5);
-        groups.push(shuffled.join(""));
-      }
-      return groups.join(" ");
-    }
-    if (lesson.type === "words") {
-      const words = lesson.words || [];
-      if (!words.length) return "hello world";
-      const out = [];
-      for (let i = 0; i < 12; i++) {
-        out.push(words[Math.floor(Math.random() * words.length)]);
-      }
-      return out.join(" ");
-    }
-    if (lesson.type === "sentences") {
-      const list = lesson.sentences || [];
-      if (!list.length) return "Practice makes perfect.";
-      return list[Math.floor(Math.random() * list.length)];
-    }
-    return lesson.chars || "asdf";
   }
 
   // js/patterns.js
@@ -3978,7 +4451,7 @@
           <p class="page-sub">${lang === "fa" ? "نمای کلی پیشرفت شما" : "Your overall progress"}</p>
         </div>
         <div class="header-actions">
-          <button type="button" class="btn btn-ghost" data-go="home">← ${L("back")}</button>
+          <button type="button" class="btn btn-ghost" data-go="home">${backArrow(lang)} ${L("back")}</button>
         </div>
       </header>
 
@@ -4117,6 +4590,7 @@
     canvas.width = cssW * dpr;
     canvas.height = cssH * dpr;
     ctx2.scale(dpr, dpr);
+    const rtl = state.lang === "fa";
     const styles = getComputedStyle(document.body);
     const accent = styles.getPropertyValue("--accent").trim() || "#2dd4bf";
     const inkMuted = styles.getPropertyValue("--ink-muted").trim() || "#8fa0b8";
@@ -4130,11 +4604,16 @@
       ctx2.fillText("—", cssW / 2, cssH / 2);
       return;
     }
-    const pad = { t: 16, r: 16, b: 28, l: 40 };
+    const pad = rtl ? { t: 16, r: 44, b: 28, l: 16 } : { t: 16, r: 16, b: 28, l: 40 };
     const w = cssW - pad.l - pad.r;
     const h = cssH - pad.t - pad.b;
     const max = Math.max(...data, 10);
     const min = 0;
+    const pointX = (i) => {
+      if (data.length === 1) return pad.l + w / 2;
+      const ratio = i / (data.length - 1);
+      return pad.l + (rtl ? w - w * ratio : w * ratio);
+    };
     ctx2.strokeStyle = border;
     ctx2.lineWidth = 1;
     for (let i = 0; i <= 4; i++) {
@@ -4145,21 +4624,22 @@
       ctx2.stroke();
       ctx2.fillStyle = inkMuted;
       ctx2.font = "11px system-ui";
-      ctx2.textAlign = "right";
-      ctx2.fillText(String(Math.round(max - (max - min) * i / 4)), pad.l - 6, y + 3);
+      ctx2.textAlign = rtl ? "left" : "right";
+      const labelX = rtl ? pad.l + w + 6 : pad.l - 6;
+      ctx2.fillText(String(Math.round(max - (max - min) * i / 4)), labelX, y + 3);
     }
     const grad = ctx2.createLinearGradient(0, pad.t, 0, pad.t + h);
     grad.addColorStop(0, accent + "44");
     grad.addColorStop(1, accent + "00");
     ctx2.beginPath();
     data.forEach((v, i) => {
-      const x = pad.l + (data.length === 1 ? w / 2 : w * i / (data.length - 1));
+      const x = pointX(i);
       const y = pad.t + h - (v - min) / (max - min) * h;
       if (i === 0) ctx2.moveTo(x, y);
       else ctx2.lineTo(x, y);
     });
-    ctx2.lineTo(pad.l + (data.length === 1 ? w / 2 : w), pad.t + h);
-    ctx2.lineTo(pad.l, pad.t + h);
+    ctx2.lineTo(pointX(data.length - 1), pad.t + h);
+    ctx2.lineTo(pointX(0), pad.t + h);
     ctx2.closePath();
     ctx2.fillStyle = grad;
     ctx2.fill();
@@ -4167,7 +4647,7 @@
     ctx2.lineWidth = 2;
     ctx2.beginPath();
     data.forEach((v, i) => {
-      const x = pad.l + (data.length === 1 ? w / 2 : w * i / (data.length - 1));
+      const x = pointX(i);
       const y = pad.t + h - (v - min) / (max - min) * h;
       if (i === 0) ctx2.moveTo(x, y);
       else ctx2.lineTo(x, y);
@@ -4175,7 +4655,7 @@
     ctx2.stroke();
     ctx2.fillStyle = accent;
     data.forEach((v, i) => {
-      const x = pad.l + (data.length === 1 ? w / 2 : w * i / (data.length - 1));
+      const x = pointX(i);
       const y = pad.t + h - (v - min) / (max - min) * h;
       ctx2.beginPath();
       ctx2.arc(x, y, 3, 0, Math.PI * 2);
@@ -4204,7 +4684,7 @@
           <p class="page-sub">${lang === "fa" ? "شخصی‌سازی کامل تجربه تمرین" : "Fully personalize your practice"}</p>
         </div>
         <div class="header-actions">
-          <button type="button" class="btn btn-ghost" data-go="home">← ${L("back")}</button>
+          <button type="button" class="btn btn-ghost" data-go="home">${backArrow(lang)} ${L("back")}</button>
         </div>
       </header>
 
@@ -4438,6 +4918,8 @@
   window.__TTT_FONTS__ = { FONTS_FA, FONTS_EN };
   var pageRoot = document.getElementById("page-root");
   var navEl = document.getElementById("main-nav");
+  var BASE_TITLE = "مربی تایپ — Touch Typing Trainer";
+  var KNOWN_ROUTES = /* @__PURE__ */ new Set(["home", "curriculum", "practice", "lesson", "practice-run", "stats", "settings"]);
   function updateNav(route) {
     navEl.querySelectorAll(".nav-item").forEach((btn) => {
       btn.classList.toggle("is-active", btn.dataset.route === route);
@@ -4445,6 +4927,7 @@
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.classList.toggle("is-active", btn.dataset.setLang === state.lang);
     });
+    if (KNOWN_ROUTES.has(route)) document.title = BASE_TITLE;
   }
   function refreshSidebarLabels() {
     const lang = state.lang;
@@ -4460,58 +4943,121 @@
       if (label && map[btn.dataset.route]) label.textContent = map[btn.dataset.route];
     });
   }
-  function boot() {
-    applySettings();
-    document.body.dataset.fontSize = state.settings.fontSize || "medium";
-    refreshSidebarLabels();
-    registerRoute("home", () => {
+  var renderingError = false;
+  function showFatalError(error, retry) {
+    if (renderingError) return;
+    renderingError = true;
+    try {
       destroySession();
-      renderHome(pageRoot);
-    });
-    registerRoute("curriculum", () => {
-      destroySession();
-      renderCurriculum(pageRoot);
-    });
-    registerRoute("practice", () => {
-      destroySession();
-      renderPractice(pageRoot);
-    });
-    registerRoute("lesson", (params) => {
-      renderSession(pageRoot, "lesson", params);
-    });
-    registerRoute("practice-run", (params) => {
-      renderSession(pageRoot, "practice-run", params);
-    });
-    registerRoute("stats", () => {
-      destroySession();
-      renderStats(pageRoot);
-    });
-    registerRoute("settings", () => {
-      destroySession();
-      renderSettings(pageRoot);
-    });
-    setRouteChangeHandler((name) => {
-      updateNav(name === "lesson" ? "curriculum" : name === "practice-run" ? "practice" : name);
-    });
-    navEl.addEventListener("click", (e) => {
-      const btn = e.target.closest(".nav-item");
-      if (!btn) return;
-      navigate(btn.dataset.route);
-    });
-    document.querySelectorAll(".lang-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        setLang(btn.dataset.setLang);
-        refreshSidebarLabels();
-        updateNav(state.route);
-        const { name, params } = location.hash ? { name: location.hash.replace(/^#\/?/, "").split("/")[0], params: location.hash.replace(/^#\/?/, "").split("/").slice(1) } : { name: "home", params: [] };
-        navigate(name || "home", params);
-      });
-    });
-    subscribeUi();
-    bindAudioUnlock();
-    startRouter();
+      updateNav("not-found");
+      renderError(pageRoot, { error, retry });
+    } catch (renderFailure) {
+      console.error("[Touch Typing] failed to render error page", renderFailure);
+    } finally {
+      renderingError = false;
+    }
   }
-  function subscribeUi() {
+  function handleRouteError(error) {
+    console.error("[Touch Typing]", error);
+    showFatalError(error, () => runRoute());
+  }
+  function handleNotFound() {
+    destroySession();
+    updateNav("not-found");
+    renderNotFound(pageRoot, { kind: "page" });
+  }
+  function isExtensionOrBenign(event) {
+    const filename = event.filename || "";
+    if (/^(chrome|moz|safari|safari-web|edge)-extension:/.test(filename)) return true;
+    return /ResizeObserver loop/.test(event.message || "");
+  }
+  function isOwnScript(filename) {
+    if (!filename) return true;
+    if (filename.startsWith("file:") || filename.startsWith("blob:")) return true;
+    return location.origin !== "null" && filename.startsWith(location.origin);
+  }
+  function bindGlobalErrorHandlers() {
+    window.addEventListener("error", (event) => {
+      if (isExtensionOrBenign(event)) return;
+      if (!isOwnScript(event.filename || "")) return;
+      const error = event.error instanceof Error ? event.error : new Error(event.message || "Unknown error");
+      showFatalError(error, () => window.location.reload());
+    });
+    window.addEventListener("unhandledrejection", (event) => {
+      const reason = event.reason;
+      const error = reason instanceof Error ? reason : new Error(String(reason));
+      showFatalError(error, () => window.location.reload());
+    });
+  }
+  function dismissBootScreen() {
+    const boot2 = document.getElementById("boot-screen");
+    if (!boot2) return;
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
+    const minShow = reduce ? 100 : 700;
+    const wait = Math.max(0, minShow - performance.now());
+    window.setTimeout(() => {
+      boot2.classList.add("is-hiding");
+      window.setTimeout(() => boot2.remove(), reduce ? 0 : 500);
+    }, wait);
+  }
+  function boot() {
+    bindGlobalErrorHandlers();
+    try {
+      applySettings();
+      refreshSidebarLabels();
+      registerRoute("home", () => {
+        destroySession();
+        renderHome(pageRoot);
+      });
+      registerRoute("curriculum", () => {
+        destroySession();
+        renderCurriculum(pageRoot);
+      });
+      registerRoute("practice", () => {
+        destroySession();
+        renderPractice(pageRoot);
+      });
+      registerRoute("lesson", (params) => {
+        renderSession(pageRoot, "lesson", params);
+      });
+      registerRoute("practice-run", (params) => {
+        renderSession(pageRoot, "practice-run", params);
+      });
+      registerRoute("stats", () => {
+        destroySession();
+        renderStats(pageRoot);
+      });
+      registerRoute("settings", () => {
+        destroySession();
+        renderSettings(pageRoot);
+      });
+      setRouteChangeHandler((name) => {
+        updateNav(name === "lesson" ? "curriculum" : name === "practice-run" ? "practice" : name);
+      });
+      setNotFoundHandler(handleNotFound);
+      setErrorHandler(handleRouteError);
+      navEl.addEventListener("click", (e) => {
+        const btn = e.target.closest(".nav-item");
+        if (!btn) return;
+        navigate(btn.dataset.route);
+      });
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setLang(btn.dataset.setLang);
+          refreshSidebarLabels();
+          updateNav(state.route);
+          const { name, params } = location.hash ? { name: location.hash.replace(/^#\/?/, "").split("/")[0], params: location.hash.replace(/^#\/?/, "").split("/").slice(1) } : { name: "home", params: [] };
+          navigate(name || "home", params);
+        });
+      });
+      bindAudioUnlock();
+      startRouter();
+    } catch (error) {
+      console.error("[Touch Typing] boot failed", error);
+      showFatalError(error, () => window.location.reload());
+    } finally {
+      dismissBootScreen();
+    }
   }
   document.querySelector(".sidebar-brand")?.addEventListener("click", () => navigate("home"));
   boot();
